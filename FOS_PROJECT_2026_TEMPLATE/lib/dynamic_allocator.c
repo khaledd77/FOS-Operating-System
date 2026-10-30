@@ -70,7 +70,42 @@ void free_block(void *va)
 	//TODO: [PROJECT'26.GM#1] DYNAMIC ALLOCATOR - [3] free_block
 	//Your code is here
 	//Comment the following line
-	panic("free_block() not implemented");
+	//panic("free_block() not implemented");
+
+	// Need to check whether the input address is valid or not but have to wait until create buddy space is implemented
+	struct BlockMetaData *curr_block = (struct BlockMetaData*) ((uint8*)va - META_DATA_SIZE);
+	if(curr_block->is_free == 1) {
+		return;
+	}
+	curr_block->is_free = 1;
+	LIST_INSERT_HEAD(&freeBlockLists[curr_block->level], curr_block);
+	while(1) {
+		uint32 addrs = (uint32)curr_block;
+		struct BlockMetaData *buddy = (struct BlockMetaData *)(addrs ^ BLOCK_SIZE(curr_block->level));
+		uint32 lowadd;
+		if((uint32)buddy < (uint32)curr_block) {
+			lowadd = (uint32)buddy;
+		} else {
+			lowadd = (uint32)curr_block;
+		}
+		if(buddy->is_free == 1 && buddy->level == curr_block->level) {
+			if(buddy->level == 11 && curr_block->level == 11) {
+				LIST_REMOVE(&freeBlockLists[curr_block->level], buddy);
+				LIST_REMOVE(&freeBlockLists[curr_block->level], curr_block);
+				delete_buddy_space(lowadd); // need to make sure whether it wants the address starting from the meta
+				break;
+			}
+			LIST_REMOVE(&freeBlockLists[curr_block->level], buddy);
+			LIST_REMOVE(&freeBlockLists[curr_block->level], curr_block);
+			curr_block = (struct BlockMetaData*)lowadd;
+			curr_block->level = curr_block->level + 1;
+			curr_block->is_free = 1;
+			LIST_INSERT_HEAD(&freeBlockLists[curr_block->level], curr_block);
+
+		} else {
+			break;
+		}
+	}
 }
 
 //=================================================================================//
