@@ -48,7 +48,10 @@ __inline__ uint32 get_block_size(void *va)
 	//TODO: [PROJECT'26.GM#1] DYNAMIC ALLOCATOR - [1] get_block_size
 	//Your code is here
 	//Comment the following line
-	panic("get_block_size() not implemented");
+	//panic("get_block_size() not implemented");
+	struct BlockMetaData *curr_block = (struct BlockMetaData*) ((uint8*)va - META_DATA_SIZE);
+	uint32 ana_esmy_size = BLOCK_SIZE(curr_block->level);
+	return ana_esmy_size;
 
 }
 //===========================
