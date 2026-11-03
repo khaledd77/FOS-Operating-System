@@ -49,6 +49,10 @@ __inline__ uint32 get_block_size(void *va)
 	//Your code is here
 	//Comment the following line
 	//panic("get_block_size() not implemented");
+	if (va == NULL)
+		{
+			return 0;
+		}
 	struct BlockMetaData *curr_block = (struct BlockMetaData*) ((uint8*)va - META_DATA_SIZE);
 	uint32 ana_esmy_size = BLOCK_SIZE(curr_block->level);
 	return ana_esmy_size;
@@ -119,8 +123,14 @@ void free_block(void *va)
 	//Comment the following line
 	//panic("free_block() not implemented");
 
-	// Need to check whether the input address is valid or not but have to wait until create buddy space is implemented
+	if (va == NULL)
+	{
+		return;
+	}
 	struct BlockMetaData *curr_block = (struct BlockMetaData*) ((uint8*)va - META_DATA_SIZE);
+	if (curr_block->level < BUDDY_LOWER_LEVEL || curr_block->level > BUDDY_UPPER_LEVEL) {
+		return;
+	}
 	if(curr_block->is_free == 1) {
 		return;
 	}
@@ -139,7 +149,7 @@ void free_block(void *va)
 			if(buddy->level == 11 && curr_block->level == 11) {
 				LIST_REMOVE(&freeBlockLists[curr_block->level], buddy);
 				LIST_REMOVE(&freeBlockLists[curr_block->level], curr_block);
-				delete_buddy_space(lowadd); // need to make sure whether it wants the address starting from the meta
+				delete_buddy_space((void*)lowadd);
 				break;
 			}
 			LIST_REMOVE(&freeBlockLists[curr_block->level], buddy);

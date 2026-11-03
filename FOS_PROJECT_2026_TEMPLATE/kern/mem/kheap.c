@@ -8,7 +8,7 @@
 #include "../conc/kspinlock.h"
 #include "../conc/ksemaphore.h"
 #include <kern/cpu/cpu.h>
-
+#define PERM_BUDDY 0x800
 /************************************************************************************/
 //==================================================================================//
 //============================== GIVEN FUNCTIONS ===================================//
@@ -44,7 +44,22 @@ void* create_buddy_space()
 	//TODO: [PROJECT'26.GM#2] KERNEL HEAP - [4] create_buddy_space
 	//Your code is here
 	//Comment the following line
-	panic("create_buddy_space() not implemented");
+	//panic("create_buddy_space() not implemented");
+	void *va =kmalloc(PAGE_SIZE);
+		if(va==NULL)return NULL;
+
+		uint32 *ptr_page_table=NULL;
+		int ret= get_page_table(ptr_page_directory,(uint32)va,&ptr_page_table);
+		if(ret != TABLE_IN_MEMORY || ptr_page_table==NULL){
+			panic(" ");
+		}
+
+		if((ptr_page_table[PTX((uint32)va)] & PERM_PRESENT) == 0){
+			panic(" ");
+		}
+
+		ptr_page_table[PTX((uint32)va)] |= PERM_BUDDY;
+		return va;
 }
 
 void  delete_buddy_space(void *va)
@@ -52,7 +67,27 @@ void  delete_buddy_space(void *va)
 	//TODO: [PROJECT'26.GM#2] KERNEL HEAP - [5] delete_buddy_space
 	//Your code is here
 	//Comment the following line
-	panic("delete_buddy_space() not implemented");
+	//panic("delete_buddy_space() not implemented");
+	if(va==NULL)panic(" ");
+
+	uint32 va_page=ROUNDDOWN ((uint32)va,PAGE_SIZE);
+	if(va_page<KERNEL_HEAP_START || va_page>= KERNEL_HEAP_MAX){
+		panic(" ");
+	}
+
+	uint32 *ptr_page_table=NULL;
+	int ret=get_page_table(ptr_page_directory,va_page,&ptr_page_table);
+	if(ret != TABLE_IN_MEMORY || ptr_page_table==NULL){
+		panic(" ");
+	}
+
+	if((ptr_page_table[PTX(va_page)]&PERM_PRESENT)==0){
+		panic(" ");
+	}
+
+	ptr_page_table[PTX(va_page)] &= ~PERM_BUDDY;
+	kfree((void*)va_page);
+
 }
 
 /**************************************************/
