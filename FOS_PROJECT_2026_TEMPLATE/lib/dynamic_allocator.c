@@ -49,13 +49,13 @@ __inline__ uint32 get_block_size(void *va)
 	//Your code is here
 	//Comment the following line
 	//panic("get_block_size() not implemented");
-	if (va == NULL)
-		{
-			return 0;
-		}
-	struct BlockMetaData *curr_block = (struct BlockMetaData*) ((uint8*)va - META_DATA_SIZE);
-	uint32 ana_esmy_size = BLOCK_SIZE(curr_block->level);
-	return ana_esmy_size;
+	if   (va == NULL)
+		   {
+	   return 0;
+	}
+	       struct BlockMetaData *WHATISLOVE=(struct BlockMetaData*)((uint8*)           va-META_DATA_SIZE);
+uint32     ana_esmy_size                                            =BLOCK_SIZE(WHATISLOVE->level)  ;
+	                return   ana_esmy_size;
 
 }
 //===========================
@@ -123,44 +123,50 @@ void free_block(void *va)
 	//Comment the following line
 	//panic("free_block() not implemented");
 
-	if (va == NULL)
+	if(        va == NULL            )
+	                                                                                         {
+		return;
+	}
+	  struct BlockMetaData *HOSSAM_HASSAN =(struct BlockMetaData*)((uint8*)va -META_DATA_SIZE);
+	if (HOSSAM_HASSAN->level<BUDDY_LOWER_LEVEL||HOSSAM_HASSAN->level>BUDDY_UPPER_LEVEL)
 	{
 		return;
-	}
-	struct BlockMetaData *curr_block = (struct BlockMetaData*) ((uint8*)va - META_DATA_SIZE);
-	if (curr_block->level < BUDDY_LOWER_LEVEL || curr_block->level > BUDDY_UPPER_LEVEL) {
-		return;
-	}
-	if(curr_block->is_free == 1) {
-		return;
-	}
-	curr_block->is_free = 1;
-	LIST_INSERT_HEAD(&freeBlockLists[curr_block->level], curr_block);
+	          }
+	   if(HOSSAM_HASSAN->is_free ==1)
+	             {
+		return       ;
+	      }
+	              HOSSAM_HASSAN->is_free=1;
+	 LIST_INSERT_HEAD(&freeBlockLists[HOSSAM_HASSAN->level] ,HOSSAM_HASSAN);
 	while(1) {
-		uint32 addrs = (uint32)curr_block;
-		struct BlockMetaData *buddy = (struct BlockMetaData *)(addrs ^ BLOCK_SIZE(curr_block->level));
-		uint32 lowadd;
-		if((uint32)buddy < (uint32)curr_block) {
-			lowadd = (uint32)buddy;
-		} else {
-			lowadd = (uint32)curr_block;
+		uint32 elmawke3=(uint32)HOSSAM_HASSAN;
+	struct BlockMetaData *DANNADAM=(struct BlockMetaData *)(elmawke3^get_block_size((uint8*)HOSSAM_HASSAN+META_DATA_SIZE));
+		           uint32 MostafaZico;
+		if((uint32)DANNADAM<(uint32)HOSSAM_HASSAN)
+		{
+			MostafaZico=(uint32)DANNADAM;
+		}           else {
+		MostafaZico=(uint32)HOSSAM_HASSAN;
 		}
-		if(buddy->is_free == 1 && buddy->level == curr_block->level) {
-			if(buddy->level == 11 && curr_block->level == 11) {
-				LIST_REMOVE(&freeBlockLists[curr_block->level], buddy);
-				LIST_REMOVE(&freeBlockLists[curr_block->level], curr_block);
-				delete_buddy_space((void*)lowadd);
-				break;
-			}
-			LIST_REMOVE(&freeBlockLists[curr_block->level], buddy);
-			LIST_REMOVE(&freeBlockLists[curr_block->level], curr_block);
-			curr_block = (struct BlockMetaData*)lowadd;
-			curr_block->level = curr_block->level + 1;
-			curr_block->is_free = 1;
-			LIST_INSERT_HEAD(&freeBlockLists[curr_block->level], curr_block);
+if(DANNADAM->is_free==1&&DANNADAM->level==HOSSAM_HASSAN->level) {
+			if(DANNADAM->level==11&&HOSSAM_HASSAN->level==11)
+			{
+				      LIST_REMOVE(&freeBlockLists[   HOSSAM_HASSAN->level],DANNADAM);
+				LIST_REMOVE(&freeBlockLists[HOSSAM_HASSAN->level    ],HOSSAM_HASSAN);
+				                            delete_buddy_space( (void*)MostafaZico);
+				    break       ;
+	}
+			LIST_REMOVE                                             (&freeBlockLists[HOSSAM_HASSAN->level],DANNADAM);
+			                 LIST_REMOVE(&freeBlockLists[HOSSAM_HASSAN          -> level],HOSSAM_HASSAN);
+  HOSSAM_HASSAN=(struct BlockMetaData*)   MostafaZico          ;
+			HOSSAM_HASSAN->level=HOSSAM_HASSAN->level+1;
+			HOSSAM_HASSAN->  is_free  =  1;
+	LIST_INSERT_HEAD  (&freeBlockLists   [HOSSAM_HASSAN -> level]  , HOSSAM_HASSAN);
 
-		} else {
-			break;
+		}
+else
+		{
+			break   ;
 		}
 	}
 }
