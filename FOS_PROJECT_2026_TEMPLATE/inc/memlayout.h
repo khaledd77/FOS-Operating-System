@@ -224,6 +224,7 @@ struct FrameInfo {
 
 	struct Env *proc;
 	unsigned char isBuffered;
+	uint32 va;
 };
 
 #endif /* !__ASSEMBLER__ */
