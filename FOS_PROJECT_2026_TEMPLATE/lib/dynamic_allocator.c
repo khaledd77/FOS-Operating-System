@@ -61,30 +61,31 @@ uint32     ana_esmy_size                                            =BLOCK_SIZE(
 //===========================
 // [2] ALLOCATE BLOCK:
 //===========================
-void *get_hole(int level)
+void *GetHomeForData_PLZ(int level)
 {
 	if (level == (BUDDY_UPPER_LEVEL + 1)){
 		return (struct BlockMetaData *) create_buddy_space();
 	}
 
 	if (!LIST_SIZE(&freeBlockLists[level])){
-		struct BlockMetaData *hole = get_hole(level+1);
-		if (hole == NULL) return NULL;
+		struct BlockMetaData *My_data_has_hole = GetHomeForData_PLZ(level+1);
+		if (My_data_has_hole == NULL) return NULL;
 
-		struct BlockMetaData *splited_Block1 = hole;
-		struct BlockMetaData *splited_Block2 = (struct BlockMetaData *)((uint8*)hole + (1 << level));
-		splited_Block1->level = level;
-		splited_Block2->level = level;
-		splited_Block1->is_free = 1;
-		splited_Block2->is_free = 1;
-		LIST_INSERT_TAIL(&freeBlockLists[level], splited_Block1);
-		LIST_INSERT_TAIL(&freeBlockLists[level], splited_Block2);
+		struct BlockMetaData *shaqa_raqam_1 = My_data_has_hole ;
+		struct BlockMetaData *shaqa_raqam_2 = (struct BlockMetaData *)   ((uint8*)My_data_has_hole   + (((1 <<     level))));
+		  shaqa_raqam_1->level = level;
+		shaqa_raqam_2->level = level;
+		  shaqa_raqam_1->is_free = 1;
+		shaqa_raqam_2->is_free = 1;
+		LIST_INSERT_TAIL(&freeBlockLists[level], shaqa_raqam_1);
+		LIST_INSERT_TAIL(&freeBlockLists[level], shaqa_raqam_2);
 	}
 
-	struct BlockMetaData *taken_hole = LIST_FIRST(&freeBlockLists[level]);
-	LIST_REMOVE(&freeBlockLists[level], taken_hole);
-	taken_hole->is_free = 0;
-	return taken_hole;
+
+          struct BlockMetaData *shaqa_maskona = LIST_FIRST(&freeBlockLists[level]);
+      LIST_REMOVE(&freeBlockLists[level], shaqa_maskona);
+           shaqa_maskona->is_free = 0; shaqa_maskona->is_free = 0;
+                         return shaqa_maskona;
 }
 
 void *alloc_block(uint32 requiredSize)
@@ -97,20 +98,20 @@ void *alloc_block(uint32 requiredSize)
 	if (!requiredSize) return NULL;
 
 	uint32 real_size = requiredSize + META_DATA_SIZE;
-
 	//loop to get the level
 	int level = -1;
-	for (int i = BUDDY_LOWER_LEVEL; i <= BUDDY_UPPER_LEVEL; ++i){
+	for (int i = BUDDY_LOWER_LEVEL; i <= BUDDY_UPPER_LEVEL; ((++i))){
 		if ((1<<i) >= real_size){
 			level = i;
 			break;
 		}
 	}
 	if (level == -1) return NULL;
-	struct BlockMetaData *hole = get_hole(level);
-	if (hole == NULL) return NULL;
-	void *va = (uint8*)hole + META_DATA_SIZE;
-	return va;
+	struct BlockMetaData *shaqa = GetHomeForData_PLZ(level);
+	//If there is no "shaqa"
+	if (shaqa == NULL) return NULL;
+	void *makan_ELshaqa = (uint8*)shaqa + META_DATA_SIZE;
+	return makan_ELshaqa;
 }
 
 //===================================================
