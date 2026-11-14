@@ -63,21 +63,23 @@ void* create_buddy_space()
 	//Your code is here
 	//Comment the following line
 	//panic("create_buddy_space() not implemented");
-	void *va =kmalloc(PAGE_SIZE);
-		if(va==NULL)return NULL;
+void *elthabat=kmalloc          (PAGE_SIZE                          ) ;
+	if (elthabat                ==NULL) return NULL   ;
 
-		uint32 *ptr_page_table=NULL;
-		int ret= get_page_table(ptr_page_directory,(uint32)va,&ptr_page_table);
-		if(ret != TABLE_IN_MEMORY || ptr_page_table==NULL){
+		                                                                     uint32 *habeby_ya_mostama3=NULL;
+	int elmorshedy= get_page_table(     ptr_page_directory,(uint32)elthabat,&habeby_ya_mostama3     ) ;
+		if(elmorshedy!=TABLE_IN_MEMORY|| habeby_ya_mostama3==            NULL        )
+		                                                                                 {
+panic(" ");
+		          }
+
+		                      if          ((habeby_ya_mostama3[PTX     ( (uint32)elthabat)]&PERM_PRESENT) ==0)
+		                             {
 			panic(" ");
-		}
+}
 
-		if((ptr_page_table[PTX((uint32)va)] & PERM_PRESENT) == 0){
-			panic(" ");
-		}
-
-		ptr_page_table[PTX((uint32)va)] |= PERM_BUDDY;
-		return va;
+habeby_ya_mostama3[PTX(          (uint32)elthabat)]|=PERM_BUDDY          ;
+		                                                      return elthabat           ;
 }
 
 void  delete_buddy_space(void *va)
@@ -86,25 +88,28 @@ void  delete_buddy_space(void *va)
 	//Your code is here
 	//Comment the following line
 	//panic("delete_buddy_space() not implemented");
-	if(va==NULL)panic(" ");
+if                    (va== NULL )                                                      panic(" ")       ;
 
-	uint32 va_page=ROUNDDOWN ((uint32)va,PAGE_SIZE);
-	if(va_page<KERNEL_HEAP_START || va_page>= KERNEL_HEAP_MAX){
-		panic(" ");
-	}
+	uint32    Elbadla_we_elfostan=              ROUNDDOWN (         (uint32)va,      PAGE_SIZE)        ;
+	if(Elbadla_we_elfostan<KERNEL_HEAP_START||Elbadla_we_elfostan>=                           KERNEL_HEAP_MAX)
+{
+	                                                 panic(" ");
+	                   }
 
-	uint32 *ptr_page_table=NULL;
-	int ret=get_page_table(ptr_page_directory,va_page,&ptr_page_table);
-	if(ret != TABLE_IN_MEMORY || ptr_page_table==NULL){
-		panic(" ");
-	}
+uint32 *Nabara=                                                                                  NULL;
+	           int Helw_3al_helween=get_page_table(        ptr_page_directory,          Elbadla_we_elfostan,&Nabara);
+if(Helw_3al_helween!=TABLE_IN_MEMORY||Nabara==NULL)
+	                                                                                                          {
+		                                               panic(" ");
+                                                                    }
 
-	if((ptr_page_table[PTX(va_page)]&PERM_PRESENT)==0){
-		panic(" ");
-	}
+if((Nabara[PTX(                                        Elbadla_we_elfostan)]&PERM_PRESENT)==    0)
+                                                                   {
+panic(" ");
+}
 
-	ptr_page_table[PTX(va_page)] &= ~PERM_BUDDY;
-	kfree((void*)va_page);
+	Nabara[PTX(Elbadla_we_elfostan)        ]                                      &=~PERM_BUDDY;
+	                                         kfree(         (void*)Elbadla_we_elfostan)                                            ;
 
 }
 
@@ -117,122 +122,121 @@ void* kmalloc(unsigned int size)
 	//Your code is here
 	//Comment the following line
 	//kpanic_into_prompt("kmalloc() is not implemented yet...!!");
-	if (size == 0)
-			return NULL;
+	                                       if(size==0)
+			                                                               return NULL;
 
-		if (size <= DYN_ALLOC_MAX_BLOCK_SIZE)
+		                      if(size<=DYN_ALLOC_MAX_BLOCK_SIZE)
 		{
-			return alloc_block(size);
-		}
-		uint32 requiredPages = ROUNDUP((uint32)size , PAGE_SIZE)/PAGE_SIZE;
-		acquire_kspinlock(&Lock);
+return alloc_block(size);
+		                                                 }
+uint32 arkab_eldababa_arkab_elhosona=ROUNDUP((uint32)size                     ,PAGE_SIZE)/PAGE_SIZE      ;
+		                                               acquire_kspinlock(&Lock                      );
 
-		int32 cur = Head;
-		int32 prev = -1;
-		int32 chosenArea = -1;
-		int32 chosenPrev = -1;
-		uint32 largestArea = 0;
+int32 nano=Head;
+		                                                                    int32 adeem_awy_awy_awy=-1;
+		                        int32 the_chosenf_one=                                                   -1;
+int32 aghla_elghawaly=      -1;
+		                                              uint32 sadeek_elbarnameg=0                       ;
 
-		while (cur != -1)
-		{
-			if (cur < 0 || cur >= NUM_OF_KHEAP_PAGES)
+		                         while (nano != -1)
+{
+			if(nano <                                          0 ||nano>=NUM_OF_KHEAP_PAGES )
 			{
-				release_kspinlock(&Lock);
-				return NULL;
-			}
+				                             release_kspinlock(&Lock        )                 ;
+return NULL;
+}
 
-			if (space[cur].state == FREE && space[cur].pages >= requiredPages)
-			{
-				uint32 curPages = space[cur].pages;
-				if (curPages == requiredPages)
+if(space[nano].state==FREE&&space[nano].pages>=arkab_eldababa_arkab_elhosona)
+			                                                                            {
+uint32 men_gheir_kalam=space[nano].pages;
+				if(men_gheir_kalam                                              == arkab_eldababa_arkab_elhosona)
 				{
-					chosenArea = cur;
-					chosenPrev = prev;
-					break;
-				}
-				if (chosenArea == -1 ||curPages > largestArea)
+					                                    the_chosenf_one=nano;
+	aghla_elghawaly=adeem_awy_awy_awy;
+					                       break;
+}
+				if (the_chosenf_one == -1||men_gheir_kalam>              sadeek_elbarnameg)
 				{
-					chosenArea = cur;
-					chosenPrev = prev;
-					largestArea = curPages;
-				}
+					the_chosenf_one=                        nano;
+aghla_elghawaly=adeem_awy_awy_awy;
+					                         sadeek_elbarnameg=men_gheir_kalam;
+				                                                                      }
 			}
 
-			prev = cur;
-			cur = space[cur].next;
+			adeem_awy_awy_awy=nano;
+			nano=space[nano].next;
 		}
 
-		uint32 allocI;
-		if (chosenArea != -1)
-		{
-			allocI = (uint32) chosenArea;
-			uint32 blockPages = space[chosenArea].pages;
-			int32 nextBlock = space[chosenArea].next;
+uint32 khaleeky;
+		if                     (the_chosenf_one != -1)
+		                {
+			khaleeky =(uint32)the_chosenf_one;
+			uint32                             mayet3aleek=space[the_chosenf_one].pages;
+			              int32 HasesBeik=                                   space[the_chosenf_one].next;
 
-			if (blockPages > requiredPages)
-			{
-				uint32 remainderI =allocI + requiredPages;
-				space[remainderI].pages =blockPages - requiredPages;
-				space[remainderI].state =	FREE;
-				space[remainderI].next = nextBlock;
+if (mayet3aleek>arkab_eldababa_arkab_elhosona)
+			                                                                              {
+				    uint32 yom_eletnen=khaleeky + arkab_eldababa_arkab_elhosona ;
+	space[yom_eletnen].pages =mayet3aleek -arkab_eldababa_arkab_elhosona;
+				               space[yom_eletnen].state =	FREE;
+				space[yom_eletnen].next =   HasesBeik;
 
-				if (chosenPrev == -1)	Head = remainderI;
-				else space[chosenPrev].next =remainderI;
-			}
+if(aghla_elghawaly==-1)	Head = yom_eletnen;
+				                           else space[aghla_elghawaly].next =yom_eletnen;
+			                     }
 			else
-			{
-				if (chosenPrev == -1)Head = nextBlock;
-				else space[chosenPrev].next = nextBlock;
+			                                        {
+				                                         if (aghla_elghawaly == -1)Head=HasesBeik;
+	else space[aghla_elghawaly].next=HasesBeik;
 
 			}
 
-			space[allocI].pages = requiredPages;
-			space[allocI].state =ALLOCATED;
-			space[allocI].next = -1;
-		}
+			                              space[khaleeky].pages=arkab_eldababa_arkab_elhosona;
+space[khaleeky].state=ALLOCATED;
+			space[khaleeky].next            =-1 ;
+}
 
 
 		else
 		{
-			if (kheapPageAllocBreak < KERNEL_HEAP_START ||kheapPageAllocBreak > KERNEL_HEAP_MAX ||
-				((kheapPageAllocBreak - KERNEL_HEAP_START)% PAGE_SIZE) != 0)
-			{
-				release_kspinlock(&Lock);
+	if (kheapPageAllocBreak<KERNEL_HEAP_START ||kheapPageAllocBreak> KERNEL_HEAP_MAX ||((kheapPageAllocBreak-KERNEL_HEAP_START)% PAGE_SIZE)  !=0)
+	{
+				         release_kspinlock(&Lock);
 				return NULL;
-			}
+			                                             }
 
-			uint32 availablePages =	(KERNEL_HEAP_MAX - kheapPageAllocBreak) / PAGE_SIZE;
-			if (requiredPages > availablePages)
-			{
-				release_kspinlock(&Lock);
-				return NULL;
-			}
-
-			allocI = (kheapPageAllocBreak - KERNEL_HEAP_START) / PAGE_SIZE;
-
-			if (allocI >= NUM_OF_KHEAP_PAGES ||requiredPages > NUM_OF_KHEAP_PAGES - allocI)
-			{
-				release_kspinlock(&Lock);
-				return NULL;
-			}
-			kheapPageAllocBreak += requiredPages * PAGE_SIZE;
-
-			space[allocI].pages = requiredPages;
-			space[allocI].state =ALLOCATED;
-			space[allocI].next = -1;
+			uint32 sebt_alby_lellyale=                  (KERNEL_HEAP_MAX-kheapPageAllocBreak)/PAGE_SIZE;
+			if(arkab_eldababa_arkab_elhosona >sebt_alby_lellyale)
+			                                                                              {
+				release_kspinlock(&Lock                                              );
+				return                                            NULL;
 		}
 
-		uint32 startVA =KERNEL_HEAP_START + allocI * PAGE_SIZE;
-		for (uint32 i = 0; i < requiredPages; i++)
-		{
-			struct FrameInfo *frame = NULL;
-			allocate_frame(&frame);
-			map_frame(ptr_page_directory,frame,startVA + i * PAGE_SIZE,PERM_WRITEABLE);
-			frame->va = startVA + i * PAGE_SIZE;
+khaleeky =(kheapPageAllocBreak-KERNEL_HEAP_START)/                                      PAGE_SIZE;
+
+	if (khaleeky>=NUM_OF_KHEAP_PAGES||arkab_eldababa_arkab_elhosona>NUM_OF_KHEAP_PAGES-  khaleeky     )
+			                                                                                       {
+				                  release_kspinlock(&Lock                 )                          ;
+		return NULL;
+}
+	kheapPageAllocBreak+=arkab_eldababa_arkab_elhosona*          PAGE_SIZE;
+
+			       space[khaleeky].pages            =            arkab_eldababa_arkab_elhosona;
+	space[khaleeky].state                 =ALLOCATED;
+			                                            space[khaleeky].next =-1                  ;
 		}
-		release_kspinlock(&Lock);
-		return (void*) startVA;
-	}
+
+		                   uint32 bakteb_aghany=KERNEL_HEAP_START +              khaleeky *PAGE_SIZE;
+for(uint32 nafasy_taweel =0; nafasy_taweel<   arkab_eldababa_arkab_elhosona; nafasy_taweel          ++)
+		                                                                                          {
+			                            struct FrameInfo *frame =NULL;
+	allocate_frame(                                                &frame);
+			map_frame(ptr_page_directory,        frame,bakteb_aghany      +nafasy_taweel *PAGE_SIZE,PERM_WRITEABLE);
+frame->va = bakteb_aghany                 + nafasy_taweel*PAGE_SIZE;
+		                            }
+		release_kspinlock(          &Lock                     );
+		                                return (void*)bakteb_aghany  ;
+	                                                                         }
 
 
 	/*EFFICIENT IMPLEMENTATION ~O(#FREE BLOCKS + #ALLOCATED PAGES) IS REQUIRED */
@@ -245,133 +249,134 @@ void kfree(void* virtual_address)
 	//Your code is here
 	//Comment the following line
 	//panic("kfree() not implemented");
-	if (virtual_address == NULL)return;
+if(virtual_address==NULL)          return ;
 
-		uint32 va = (uint32)virtual_address;
-		if (va < KERNEL_HEAP_START || va >= KERNEL_HEAP_MAX)
-			panic("Invalid virtual address");
+uint32 walaHamogeh=(uint32)virtual_address;
+if(walaHamogeh<KERNEL_HEAP_START||      walaHamogeh>=KERNEL_HEAP_MAX)
+			                                                          panic("Invalid virtual address");
 
-		uint32 startPage = ROUNDDOWN(va, PAGE_SIZE);
-		uint32 *ptr_page_table = NULL;
-		int ret = get_page_table(ptr_page_directory, startPage, &ptr_page_table);
+uint32 kolo_3awz_yetsawar=ROUNDDOWN(walaHamogeh            , PAGE_SIZE );
+		                                  uint32 *the_duke_of_el3abassya=NULL;
+int elde2e2a_el78ig=get_page_table(ptr_page_directory,         kolo_3awz_yetsawar,&the_duke_of_el3abassya ) ;
 
-		if (ret != TABLE_IN_MEMORY || ptr_page_table == NULL)
-			panic("Page table does not exist");
+if(elde2e2a_el78ig!=TABLE_IN_MEMORY||the_duke_of_el3abassya==NULL    )
+panic("Page table does not exist");
 
-		if ((ptr_page_table[PTX(startPage)] & PERM_PRESENT) == 0)
-			panic("Page is not mapped");
+		   if((the_duke_of_el3abassya[PTX(kolo_3awz_yetsawar)] & PERM_PRESENT)==0) panic("Page is not mapped");
 
-		if (ptr_page_table[PTX(startPage)] & PERM_BUDDY)
-		{
-			free_block(virtual_address);
-			return;
-		}
-
+	if (the_duke_of_el3abassya[PTX(kolo_3awz_yetsawar)]&PERM_BUDDY)
+		                                                                      {
+	free_block(virtual_address);
+			                      return;
+		                                                                       }
 
 
 
-		if (va % PAGE_SIZE != 0)
-			panic("Page allocation address is not aligned");
 
-		uint32 index = (va - KERNEL_HEAP_START) / PAGE_SIZE;
-		acquire_kspinlock(&Lock);
-		if (index >= NUM_OF_KHEAP_PAGES ||space[index].state != ALLOCATED ||space[index].pages == 0)
-		{
-			release_kspinlock(&Lock);
+if (walaHamogeh % PAGE_SIZE != 0)
+panic("Page allocation address is not aligned");
+
+uint32 bonbon=(walaHamogeh-KERNEL_HEAP_START)/PAGE_SIZE;
+acquire_kspinlock(&Lock);
+		if(bonbon>=NUM_OF_KHEAP_PAGES||space[bonbon].state!=ALLOCATED||space[bonbon].pages    == 0)
+	{
+			release_kspinlock(   &Lock   );
 			panic("Invalid or already freed");
-		}
+		    }
 
-		uint32 pages = space[index].pages;
-		if (pages > NUM_OF_KHEAP_PAGES - index)
-		{
-			release_kspinlock(&Lock);
-			panic("Invalid allocation size");
-		}
+uint32 metdla3een=space[bonbon].pages;
+if (metdla3een>NUM_OF_KHEAP_PAGES-bonbon)
+	{
+			   release_kspinlock(    &Lock    );
+			   panic("Invalid allocation size");
+		   }
 
-		int32 prev = -1;
-		int32 cur = Head;
-		while (cur != -1 && cur < (int32)index)
-		{
-			prev = cur;
-			cur = space[cur].next;
-		}
+		                                int32 law_te3raf=-1;
+ int32 walaaashwalakan=Head;
+		 while(walaaashwalakan!=-1 &&walaaashwalakan<(int32)bonbon)
+	{
+law_te3raf=walaaashwalakan;
+			walaaashwalakan=space[walaaashwalakan].next;
+		                               }
 
-		if (prev != -1 && (uint32)prev + space[prev].pages > index){
+	if(law_te3raf!=-1 && (uint32)law_te3raf +space[law_te3raf].pages> bonbon)
+{
 		        release_kspinlock(&Lock);
 		        panic("Overlapping free area");
 		    }
 
-		if (cur != -1 && index + pages > (uint32)cur){
+		        if(walaaashwalakan!=-1 &&bonbon+metdla3een >(uint32)walaaashwalakan)
+		        {
 			release_kspinlock(&Lock);
 			panic("Overlapping free area");
-		}
+		        }
 
-		for (uint32 i = 0; i < pages; i++)
+		for(uint32 ana_mesh_merta7=0; ana_mesh_merta7<metdla3een; ana_mesh_merta7++)
+	{
+			     uint32 mengherhesab=walaHamogeh+ana_mesh_merta7*PAGE_SIZE;
+			uint32 *yeblik=NULL;
+			struct FrameInfo *frame=get_frame_info(   ptr_page_directory,mengherhesab,&yeblik);
+			if (frame==NULL)
 		{
-			uint32 curVA = va + i * PAGE_SIZE;
-			uint32 *curTable = NULL;
-			struct FrameInfo *frame =get_frame_info(ptr_page_directory, curVA, &curTable);
-			if (frame == NULL)
-			{
-				release_kspinlock(&Lock);
-				panic("Frame does not exist");
+				release_kspinlock(            &Lock);
+				                  panic("Frame does not exist");
 			}
-			frame->va = 0;
-			unmap_frame(ptr_page_directory, curVA);
+frame->va= 0;
+			unmap_frame(ptr_page_directory ,mengherhesab);
 		}
-		space[index].pages = pages;
-		space[index].state = FREE;
-		space[index].next = cur;
+		space[bonbon].pages =metdla3een;
+	space[bonbon].state= FREE;
+		space[bonbon].next    = walaaashwalakan;
 
-		if (prev == -1)
-			Head = index;
+if(law_te3raf==-1)
+			Head =bonbon;
 		else
-			space[prev].next = index;
+	space[law_te3raf].next=bonbon;
 
-		if (cur != -1 && index + space[index].pages == (uint32)cur)
+		if          (walaaashwalakan!=-1&&bonbon+     space[bonbon].pages==(uint32)walaaashwalakan)
 		{
-			space[index].pages += space[cur].pages;
-			space[index].next = space[cur].next;
-			space[cur].pages = 0;
-			space[cur].state = UNUSED;
-			space[cur].next = -1;
+	space[bonbon].pages +=space[walaaashwalakan].pages;
+		space[bonbon].next= space[walaaashwalakan].next;
+		space[walaaashwalakan].pages= 0;
+			   space[walaaashwalakan].state =UNUSED;
+			space[walaaashwalakan].next =-1;
+}
+
+		if (law_te3raf!=-1 && (uint32)law_te3raf+ space[law_te3raf].pages== bonbon)
+		{
+			space[law_te3raf].pages+=space[bonbon].pages;
+		space[law_te3raf].next=space[bonbon].next;
+	space[bonbon].pages=0;
+			    space[bonbon].state =          UNUSED;
+		space[bonbon].next=-1;
+		                             }
+
+		int32 donyahelwa =Head;
+		int32 tt3mlKetab= -1;
+		while   (donyahelwa !=-1 && space[donyahelwa].next!=-1)
+		{
+			tt3mlKetab=donyahelwa;
+			donyahelwa=      space[donyahelwa].next;
 		}
-
-		if (prev != -1 && (uint32)prev + space[prev].pages == index)
+	if (donyahelwa!=-1)
 		{
-			space[prev].pages += space[index].pages;
-			space[prev].next = space[index].next;
-			space[index].pages = 0;
-			space[index].state = UNUSED;
-			space[index].next = -1;
-		}
+			uint32 breakDown=(kheapPageAllocBreak- KERNEL_HEAP_START)/ PAGE_SIZE ;
 
-		int32 end = Head;
-		int32 endPrev = -1;
-		while (end != -1 && space[end].next != -1)
-		{
-			endPrev = end;
-			end = space[end].next;
-		}
-		if (end != -1)
-		{
-			uint32 breakI =(kheapPageAllocBreak - KERNEL_HEAP_START) / PAGE_SIZE;
-
-			if ((uint32)end + space[end].pages == breakI)
+		if((uint32)donyahelwa+space[donyahelwa].pages==breakDown)
 			{
-				kheapPageAllocBreak =KERNEL_HEAP_START + (uint32)end * PAGE_SIZE;
+	kheapPageAllocBreak=KERNEL_HEAP_START +(uint32)donyahelwa*PAGE_SIZE;
 
-				if (endPrev == -1)
-					Head = -1;
-				else
-					space[endPrev].next = -1;
+				if(tt3mlKetab == -1)
+					                                                            Head = -1;
+		else
+					space[tt3mlKetab].next=-1;
 
-				space[end].pages = 0;
-				space[end].state = UNUSED;
-				space[end].next = -1;
-			}
+				                                    space[donyahelwa].pages= 0;
+	space[donyahelwa].state=UNUSED;
+				                    space[donyahelwa].next=-1;
+			                      }
 		}
-		release_kspinlock(&Lock);
+release_kspinlock(       &Lock);
 
 	/*EFFICIENT IMPLEMENTATION ~O(#FREE BLOCKS + #FREED PAGES) IS REQUIRED */
 
