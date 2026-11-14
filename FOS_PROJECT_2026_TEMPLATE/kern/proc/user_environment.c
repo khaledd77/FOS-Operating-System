@@ -915,52 +915,16 @@ uint32 __cur_k_stk = KERNEL_HEAP_START;
 //===========================================================
 void* create_user_kern_stack(uint32* ptr_user_page_directory)
 {
-
-	#if USE_KHEAP
+#if USE_KHEAP
 	//TODO: [PROJECT'26.GM#3] FAULT HANDLER I - [10] create_user_kern_stack
 	//Your code is here
 	//Comment the following line
-	//panic("create_user_kern_stack() is not implemented yet...!!");
-
-	if (KERNEL_HEAP_MAX - __cur_k_stk < KERNEL_STACK_SIZE) {
-		panic("Run out of kernel heap!! Unable to create a kernel stack for the process. Can't create more processes!");
-	}
-
-	void* kernel_stack_address = (void*)__cur_k_stk;
-
-	__cur_k_stk = __cur_k_stk + KERNEL_STACK_SIZE;
-
-	uint32 tot_pages = KERNEL_STACK_SIZE / PAGE_SIZE;
-
-	for (uint32 i = 1; i < tot_pages; i++) {
-		struct FrameInfo *frame;
-
-		if (allocate_frame(&frame) == 0) {
-			if (map_frame(ptr_user_page_directory, frame,
-					(uint32)kernel_stack_address + i * PAGE_SIZE,
-					PERM_PRESENT | PERM_WRITEABLE) == 0) {
-
-				memset(to_virtual_address(frame), 0, PAGE_SIZE);
-			}
-			else {
-				free_frame(frame);
-				panic("you can not map frame");
-			}
-		}
-		else {
-			panic("you can not allocate frame");
-		}
-	}
+	panic("create_user_kern_stack() is not implemented yet...!!");
 
 	//allocate space for the user kernel stack.
 	//remember to leave its bottom page as a GUARD PAGE (i.e. not mapped)
 	//return a pointer to the start of the allocated space (including the GUARD PAGE)
-	//On failure: panic
-
-	return kernel_stack_address;
-
 #endif
-
 }
 
 //===========================================================
