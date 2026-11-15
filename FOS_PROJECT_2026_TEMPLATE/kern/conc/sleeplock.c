@@ -43,23 +43,27 @@ int holding_sleeplock(struct sleeplock *lk)
 //=====================================================================================//
 //============================== REQUIRED FUNCTIONS ===================================//
 //=====================================================================================//
-void acquire_sleeplock(struct sleeplock *lk)
+void acquire_sleeplock(struct sleeplock *splck)
 {
-	acquire_kspinlock(&(lk->lk));
-	    while (lk->locked){
-	        sleep(&(lk->chan), &(lk->lk));
-	    }
+    acquire_kspinlock(&(splck->lk));
+          while
+        	  (splck->locked){  sleep(&(splck->chan),
+        			  &(splck->lk));
+                                                 }
 
-	    lk->locked = 1;
-	    lk->pid = get_cpu_proc()->env_id;
-	    release_kspinlock(&(lk->lk));
+                     splck->locked = 1;
+                            splck->pid =
+                            		get_cpu_proc()->env_id;
+    release_kspinlock(&(splck->lk));
 }
 
-void release_sleeplock(struct sleeplock *lk)
+void release_sleeplock(struct sleeplock *splck)
 {
-	acquire_kspinlock(&(lk->lk));
-	    wakeup_all(&(lk->chan));
-	    lk->locked = 0;
-	    lk->pid = 0;
-	    release_kspinlock(&(lk->lk));
+    acquire_kspinlock(&(splck->lk));
+    wakeup_all(&(splck->chan));
+         splck->locked
+		            = 0;
+            splck->pid
+			= 0;
+                      release_kspinlock(&(splck->lk));
 }

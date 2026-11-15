@@ -38,14 +38,16 @@ void init_channel(struct Channel *chan, char *name)
 // Ref: xv6-x86 OS code
 void sleep(struct Channel *chan, struct kspinlock* Slk)
 {
-	struct Env *CP = get_cpu_proc();
-	acquire_kspinlock(&ProcessQueues.qlock);
-	release_kspinlock(Slk);
-	CP->env_status = ENV_BLOCKED;
-	enqueue(&(chan->queue), CP);
-	sched();
+	struct Env *CP =
+			get_cpu_proc();
+	                acquire_kspinlock            (&ProcessQueues.qlock);
+	   release_kspinlock(Slk);
+	                                    CP->env_status =
+	                                    		   ENV_BLOCKED;
+	 enqueue(&(chan->queue), CP);
+	                                     sched();
 	release_kspinlock(&ProcessQueues.qlock);
-	acquire_kspinlock(Slk);
+	        acquire_kspinlock(Slk);
 
 }
 
@@ -59,17 +61,20 @@ void sleep(struct Channel *chan, struct kspinlock* Slk)
 void wakeup_one(struct Channel *chan)
 {
 	bool IS_lock_held = holding_kspinlock(&ProcessQueues.qlock);
-		if (!IS_lock_held){
-			acquire_kspinlock(&ProcessQueues.qlock);
-		}
+		if
+		       (!IS_lock_held){acquire_kspinlock
+			                               (&ProcessQueues.qlock);}
 
-		struct Env *Q = dequeue(&(chan->queue));
-		if (Q != NULL){
-			sched_insert_ready(Q);
-		}
+		     struct Env *Q =
+		    		              dequeue(&(chan->queue));
+	                      	if
+		(Q != NULL){
+			                                               sched_insert_ready(Q);
+}
 
-		if (!IS_lock_held){
-			release_kspinlock(&ProcessQueues.qlock);
+		if
+(!IS_lock_held){release_kspinlock
+			           (&ProcessQueues.qlock);
 		}
 
 }
@@ -83,17 +88,25 @@ void wakeup_one(struct Channel *chan)
 // chan MUST be of type "struct Env_Queue" to hold the blocked processes
 void wakeup_all(struct Channel *ch)
 {
-	 bool IS_lock_held = holding_kspinlock(&ProcessQueues.qlock);
-	    if (!IS_lock_held){
-	        acquire_kspinlock(&ProcessQueues.qlock);
+	                                           bool IS_lock_held =
+			 holding_kspinlock(&ProcessQueues.qlock);
+	    if (!IS_lock_held){                            acquire_kspinlock
+	    	                        (&ProcessQueues.qlock);
+
+
 	    }
 
-	    while (queue_size(&(ch->queue)) > 0){
-	        struct Env *Q = dequeue(&(ch->queue));
-	        sched_insert_ready(Q);
-	    }
+	    while
+	    	(queue_size(&(ch->queue)) > 0){struct Env *Q =
+	    			dequeue(&(ch->queue))
 
-	    if (!IS_lock_held){
-	        release_kspinlock(&ProcessQueues.qlock);
+					;
+	        sched_insert_ready
+
+			(Q);
+	                                                         }
+
+	    if
+		(!IS_lock_held){        release_kspinlock(&ProcessQueues.qlock);
 	    }
 }
