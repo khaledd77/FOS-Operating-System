@@ -93,39 +93,54 @@ void fault_handler(struct Trapframe *tf)
 
 	//If same fault va for 3 times, then panic
 	//UPDATE: 3 FAULTS MUST come from the same environment (or the kernel)
-	struct Env* cur_env = get_cpu_proc();
+	                         struct
+	    Env* cur_env
+		= get_cpu_proc
+		                             ();
 
-	if (last_fault_va == fault_va && last_faulted_env == cur_env)
-	{
+	if
+	(last_fault_va
+			       == fault_va && last_faulted_env
+			== cur_env){
 		num_repeated_fault++ ;
-		if (num_repeated_fault == 3)
+		               if
+		(num_repeated_fault == 3)
 		{
-			print_trapframe(tf);
+			print_trapframe
+
+			         (tf);
 			panic("Failed to handle fault! fault @ at va = %x from eip = %x causes va (%x) to be faulted for 3 successive times\n", before_last_fault_va, before_last_eip, fault_va);
 		}
 	}
 	else
 	{
-		before_last_fault_va = last_fault_va;
-		before_last_eip = last_eip;
-		num_repeated_fault = 0;
+		                                      before_last_fault_va
+		                       = last_fault_va;
+		before_last_eip =
+				                        last_eip;
+		                                               num_repeated_fault =
+				0;
 	}
-	last_eip = (uint32)tf->tf_eip;
-	last_fault_va = fault_va ;
-	last_faulted_env = cur_env;
+	last_eip =
+			             (uint32)tf->tf_eip;
+	last_fault_va =
+
+			fault_va ;
+	                            last_faulted_env =
+			cur_env;
 	/******************************************************/
 
 	//2017: Check stack overflow for Kernel
 	int userTrap = 0;
-	if ((tf->tf_cs & 3) == 3) {
-		userTrap = 1;
+	if
+	          ((tf->tf_cs & 3) == 3) {
+		userTrap
+		= 1;
 	}
 
-	if (!userTrap)
-	{
-		struct CpuInfo* c = mycpu();
-		//cprintf("trap from KERNEL\n");
-		if (cur_env && fault_va >= (uint32)cur_env->kstack && fault_va < (uint32)cur_env->kstack + PAGE_SIZE)
+	       if (!userTrap){struct CpuInfo* c = mycpu();//cprintf("trap from KERNEL\n");
+		if
+		(cur_env && fault_va >= (uint32)cur_env->kstack && fault_va < (uint32)cur_env->kstack + PAGE_SIZE)
 			panic("User Kernel Stack: overflow exception!");
 		else if (fault_va >= (uint32)c->stack && fault_va < (uint32)c->stack + PAGE_SIZE)
 			panic("Sched Kernel Stack of CPU #%d: overflow exception!", c - cpus);
@@ -138,13 +153,21 @@ void fault_handler(struct Trapframe *tf)
 	else
 	{
 		//cprintf("trap from USER\n");
-		if (fault_va >= USTACKTOP && fault_va < USER_TOP)
+		if
+
+		(fault_va >= USTACKTOP &&
+
+				fault_va < USER_TOP)
 			panic("User: stack underflow exception!");
 	}
 
 	//get a pointer to the environment that caused the fault at runtime
-	struct Env* faulted_env = cur_env;
-	if (faulted_env == NULL)
+	struct
+	Env* faulted_env
+	                            = cur_env;
+	if
+
+	       (faulted_env == NULL)
 	{
 		cprintf("\nFaulted VA = %x\n", fault_va);
 		print_trapframe(tf);
@@ -152,13 +175,15 @@ void fault_handler(struct Trapframe *tf)
 	}
 	//check the faulted address, is it a table or not ?
 	//If the directory entry of the faulted address is NOT PRESENT then
-	if ( (faulted_env->env_page_directory[PDX(fault_va)] & PERM_PRESENT) != PERM_PRESENT)
+	if
+	( (faulted_env->env_page_directory[PDX(fault_va)] & PERM_PRESENT) != PERM_PRESENT)
 	{
 		// we have a table fault =============================================================
 		//		cprintf("[%s] user TABLE fault va %08x\n", curenv->prog_name, fault_va);
 		//		print_trapframe(tf);
 
-		faulted_env->tableFaultsCounter ++ ;
+		faulted_env->tableFaultsCounter
+		++ ;
 
 		//cprintf("table fault @va = %x, from env %s - %d\n", fault_va, faulted_env->prog_name, faulted_env->env_id);
 		//print_trapframe(tf);
@@ -167,55 +192,73 @@ void fault_handler(struct Trapframe *tf)
 	}
 	else
 	{
-		if (userTrap)
+		if
+
+		(userTrap)
 		{
-			/*============================================================================================*/
-			//TODO: [PROJECT'26.GM#3] FAULT HANDLER I - [11] Check for invalid pointers
-			//(e.g. pointing to unmarked user heap page, kernel or wrong access rights),
-			//your code is here
+uint32 page_permissions;
+			               uint32 errorcode = tf->tf_err;
 
+			if (fault_va >= KERNEL_BASE)
+			{
+			    env_exit();
+			}
+			else if
+			(fault_va >= USER_HEAP_START && fault_va < USER_HEAP_MAX)
+			{
+			    page_permissions =
+			    		pt_get_page_permissions(faulted_env->env_page_directory, fault_va);
 
-			/*============================================================================================*/
+			    if
 
-			uint32 page_permissions;
-			uint32 errorcode;
+				(!(page_permissions & PERM_UHPAGE))
+			    {
+			                               env_exit();
+			    }
 
+			    // Check access rights only if page is present
+			    if
+				         (errorcode & 1)
+			    {
+			        if
+					((errorcode & 4) && !(page_permissions & PERM_USER)){
+			                                                                                   env_exit();
+			        }
 
+			        if
+					((errorcode & 2) &&
+							!(page_permissions &
+									PERM_WRITEABLE)){env_exit();
+			        }
+			    }
+			}
+			else
+			{
+			        page_permissions = pt_get_page_permissions(
+			        faulted_env->env_page_directory, fault_va);
 
-          if(fault_va>= KERNEL_BASE){
+			    // Check access rights only if page is present
+			    if
+				(errorcode & 1)
+			    {
+			        if
+					                             ((errorcode & 4) &&
+							!(page_permissions &
+									                   PERM_USER)){
+			            env_exit();
+			        }
 
-              env_exit();
-		  }
-	     else if (fault_va>= USER_HEAP_START && fault_va < USER_HEAP_MAX){
-
-			page_permissions =  pt_get_page_permissions(faulted_env->env_page_directory,fault_va);
-            errorcode = tf->tf_err;
-           if(!(page_permissions &PERM_UHPAGE)){
-
-			 env_exit();
-
-		   }
-		   else if ((errorcode & 1) && (errorcode &2) && !(page_permissions & PERM_WRITEABLE)){
-
-             env_exit();
-		   }
-
-		 }
-		 else{
-
-            page_permissions =  pt_get_page_permissions(faulted_env->env_page_directory,fault_va);
-            errorcode = tf->tf_err;
-
-			if((errorcode & 1) && (errorcode &2) && !(page_permissions & PERM_WRITEABLE)){
-
-			 env_exit();
-
+			        if ((errorcode & 2) && !(page_permissions & PERM_WRITEABLE)){
+			            env_exit();
+			        }
+			    }
 			}
 
-		 }
 
 
 		}
+
+
 
 		/*2022: Check if fault due to Access Rights */
 		int perms = pt_get_page_permissions(faulted_env->env_page_directory, fault_va);
@@ -303,56 +346,82 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va)
 {
 #if USE_KHEAP
 	struct WorkingSetElement *victimWSElement = NULL;
-	uint32 activeWSSize = LIST_SIZE(&(faulted_env->page_WS_active_list));
-	uint32 secondWSSize = LIST_SIZE(&(faulted_env->page_WS_second_list));
+	uint32 activeWSSize = LIST_SIZE
+			(&(faulted_env->page_WS_active_list));
+	uint32 secondWSSize = LIST_SIZE
+			(&(faulted_env->page_WS_second_list));
 #else
-	int iWS =faulted_env->page_last_WS_index;
-	uint32 activeWSSize = env_page_ws_get_size(faulted_env);
+	                             int iWS
+	                    =faulted_env->page_last_WS_index;
+	                                            uint32 activeWSSize
+	= env_page_ws_get_size(faulted_env);
 #endif
-	if(activeWSSize + secondWSSize < (faulted_env->page_WS_max_size))
+	if
+	(activeWSSize +
+			secondWSSize <
+			(faulted_env->page_WS_max_size))
 	{
-		if(isPageReplacmentAlgorithmFIFO())
+		if
+		                              (isPageReplacmentAlgorithmFIFO())
 		{
 			//TODO: [PROJECT'26.GM#3] FAULT HANDLER I - [12] Placement
 			//Your code is here
 			//Comment the following line
 			// panic("page_fault_handler().FIFO PLACEMENT is not implemented yet...!!");
 
+
+			uint32 va
+			= ROUNDDOWN(fault_va, PAGE_SIZE);
             struct FrameInfo *frame;
 
 
-          if(allocate_frame(&frame) == 0){
+          if
+		  (allocate_frame(&frame)
+				  == 0){
+if(map_frame(faulted_env->env_page_directory,frame,fault_va,PERM_USER | PERM_WRITEABLE) ==0){
 
-          if(map_frame(faulted_env->env_page_directory,frame,fault_va,PERM_USER | PERM_WRITEABLE) ==0){
+                     if
+					           (pf_read_env_page(faulted_env,(void*)va)
+							 == E_PAGE_NOT_EXIST_IN_PF){
 
-             if(pf_read_env_page(faulted_env,(void*)fault_va) == E_PAGE_NOT_EXIST_IN_PF){
-
-                  if(fault_va >= USTACKBOTTOM && fault_va < USTACKTOP){
-
-
-			     }
-			    else if (fault_va >= USER_HEAP_START && fault_va < USER_HEAP_MAX){
-
-
-			   }
-			  else{
-
-               env_exit();
-
-			  }
-
-            pf_add_empty_env_page(faulted_env, fault_va, 1);
-            memset((void*)fault_va, 0, PAGE_SIZE);
-
-		}
+ if
+ (va >= USTACKBOTTOM && va < USTACKTOP){
 
 
-		   struct WorkingSetElement *new_working_set = env_page_ws_list_create_element(faulted_env, fault_va);
+			          }
+	 else if
+					 (va >= USER_HEAP_START && va < USER_HEAP_MAX){
 
+
+			          }
+			          else{
+			        	unmap_frame(faulted_env->env_page_directory, va);
+                        env_exit();
+
+			          }
+
+                   //pf_add_empty_env_page(faulted_env, fault_va, 1);
+                   memset((void*)va, 0, PAGE_SIZE);
+
+		         }
+
+
+		     struct
+			      WorkingSetElement *new_working_set = env_page_ws_list_create_element(faulted_env, va);
 			LIST_INSERT_TAIL(&(faulted_env->page_WS_active_list), new_working_set);
-			faulted_env->page_last_WS_element = LIST_NEXT(new_working_set);
 
- }
+			if
+			(LIST_SIZE
+					(&(faulted_env->page_WS_active_list)) == faulted_env->page_WS_max_size)
+							faulted_env->page_last_WS_element = LIST_FIRST(&(faulted_env->page_WS_active_list));
+						else
+							faulted_env->page_last_WS_element
+
+							= NULL;
+
+
+
+          }
           else{
 
         	  free_frame(frame);
@@ -360,7 +429,7 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va)
           }
 
 
-  }
+       }
 
 
 
@@ -376,7 +445,9 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va)
 	}
 	else
 	{
-		if (isPageReplacmentAlgorithmFIFO())
+		if
+
+		(isPageReplacmentAlgorithmFIFO())
 		{
 			//TODO: [PROJECT'26.IM#1] FAULT HANDLER II - [1] FIFO Replacement
 			//Your code is here
@@ -399,4 +470,3 @@ void __page_fault_handler_with_buffering(struct Env * curenv, uint32 fault_va)
 {
 	panic("this function is not required...!!");
 }
-
