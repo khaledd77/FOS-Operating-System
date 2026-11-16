@@ -388,17 +388,37 @@ unsigned int kheap_physical_address(unsigned int virtual_address)
 	//Comment the following line
     //panic("kheap_virtual_address() is not implemented yet...!!");
 
-	uint32 *ptr_page_table = NULL;
-	if (get_page_table(ptr_page_directory, virtual_address, &ptr_page_table) == TABLE_NOT_EXIST
-					|| ptr_page_table == NULL){
+	uint32 *habib_alby_elnano = NULL;
+	if
+
+(get_page_table
+
+			        (ptr_page_directory,
+
+			                           virtual_address, &
+
+
+			habib_alby_elnano) == TABLE_NOT_EXIST
+
+
+			||                          habib_alby_elnano == NULL)
+	{
 				         return 0;
-					}
+		}
 
-	uint32 pte = ptr_page_table[PTX(virtual_address)];
+	              uint32 elmtdl3a          =          habib_alby_elnano[PTX(virtual_address)];
 
-	if ((pte & PERM_PRESENT) == 0)return 0;
+	if (
 
-	return (pte & 0xFFFFF000) | (virtual_address & 0xFFF);
+
+			(elmtdl3a & PERM_PRESENT) == 0)
+		return                     0;
+
+	                      return
+	                    		  (elmtdl3a       &
+	                    				              0xFFFFF000)
+													  |
+	              (virtual_address & 0xFFF);
 
 
 	/*EFFICIENT IMPLEMENTATION ~O(1) IS REQUIRED */
@@ -410,14 +430,31 @@ unsigned int kheap_virtual_address(unsigned int physical_address)
 	//Comment the following line
 	//panic("kheap_virtual_address() is not implemented yet...!!");
 
-	if (physical_address >= number_of_frames * PAGE_SIZE)return 0;
+	                                             if
+(
 
-	uint32 heapVa = to_frame_info(physical_address)->va;
-	if (heapVa == 0){
-	      return 0;
+
+		physical_address
+
+		                                 >= number_of_frames *
+PAGE_SIZE
+
+)             return
+		                                                         0;
+
+	                             uint32 eyad_elmogy =
+                                  to_frame_info(physical_address)->
+                                                                         va;
+	                                                if (eyad_elmogy == 0){
+	      return                                                                                0;
 	}
 
-	return heapVa + (physical_address & 0xFFF);
+	return                                               eyad_elmogy
+			+
+
+		(
+			                                        physical_address
+& 0xFFF);
 
 
 
@@ -441,5 +478,246 @@ void *krealloc(void *virtual_address, uint32 new_size)
 	//TODO: [PROJECT'26.BONUS#1] KERNEL REALLOC - krealloc
 	//Your code is here
 	//Comment the following line
-	panic("krealloc() is not implemented yet...!!");
+	//panic("krealloc() is not implemented yet...!!");
+	uint32 howa_dahh= (uint32)virtual_address;
+
+                              if (
+
+                            	                     virtual_address == NULL
+)
+
+return
+
+	    		                                        kmalloc(new_size);
+if
+(                    new_size ==0)
+
+{
+	kfree
+
+			(virtual_address);
+			                                      return NULL;
+		}
+		if
+
+(howa_dahh < KERNEL_HEAP_START
+
+		|| howa_dahh >= KERNEL_HEAP_MAX)
+{
+
+			           panic("Invalid virtual address");
+		}
+uint32 oh_hey_hey3 = ROUNDDOWN(howa_dahh, PAGE_SIZE);
+		                                         uint32 *ptr_page_table = NULL;
+int kotomoto =
+		              get_page_table(        ptr_page_directory,      oh_hey_hey3, &                  ptr_page_table);
+		if (kotomoto != TABLE_IN_MEMORY ||
+
+				            ptr_page_table == NULL
+	|| (ptr_page_table[PTX(oh_hey_hey3)]
+					   & PERM_PRESENT) == 0)
+			                                            panic("Unmapped virtual address");
+uint32 shark_eltank_el8laba = 0;
+                  		if(
+
+                  				(ptr_page_table[PTX(oh_hey_hey3)] & PERM_BUDDY) != 0){
+uint32 adema_khales = get_block_size(virtual_address);
+		if (adema_khales <= META_DATA_SIZE)panic("Corrupted buddy block");
+		shark_eltank_el8laba = adema_khales - META_DATA_SIZE;
+
+		               if (new_size <= DYN_ALLOC_MAX_BLOCK_SIZE)
+                                                                		{
+uint32 re = new_size + META_DATA_SIZE;
+	                                    		if (re <= adema_khales && re > (adema_khales >> 1))
+{
+		return
+
+			 	                    virtual_address;
+			                                                          			}
+
+
+                                                                	                                      	}
+		}
+			else
+			{
+if (howa_dahh
+		                                                  % PAGE_SIZE
+	!= 0)
+				                         panic
+	("Unaligned page allocation address");
+
+                uint32 essam_elnemrxostora =
+
+                		(howa_dahh - KERNEL_HEAP_START)
+		                                                                / PAGE_SIZE;
+
+acquire_kspinlock(&Lock);
+			if
+(essam_elnemrxostora >= NUM_OF_KHEAP_PAGES
+					                                                || space[essam_elnemrxostora].state != ALLOCATED
+			|| space[essam_elnemrxostora].pages == 0)
+	{
+release_kspinlock(&Lock);
+				                                              panic
+		("Invalid or freed page allocation");
+					}
+                                                               uint32 ga3for_el3omda =
+		                     space[essam_elnemrxostora].pages;
+shark_eltank_el8laba =
+	 	ga3for_el3omda*                     PAGE_SIZE;
+	                         if (new_size > DYN_ALLOC_MAX_BLOCK_SIZE)
+{
+    uint32 haram_aleky_baa = ROUNDUP
+                                                  (new_size, PAGE_SIZE) / PAGE_SIZE;
+
+	if (haram_aleky_baa == ga3for_el3omda)
+			                         {
+release_kspinlock(&Lock);
+			return
+					                                      virtual_address;
+				}
+if
+
+                 (haram_aleky_baa <                            ga3for_el3omda)
+	  {
+uint32 kfaya_ya_logy = essam_elnemrxostora + haram_aleky_baa;
+			                         space[essam_elnemrxostora].pages
+= haram_aleky_baa;
+
+
+space[kfaya_ya_logy].pages =
+		ga3for_el3omda - haram_aleky_baa;
+	                              space[kfaya_ya_logy].state =
+	                            		                  ALLOCATED;
+space[kfaya_ya_logy].next = -1;
+
+			                                release_kspinlock(&Lock);
+			kfree((void *)
+(howa_dahh + haram_aleky_baa*
+							                                                         PAGE_SIZE));
+			return virtual_address;
+			}
+
+
+uint32 sauce_extra = haram_aleky_baa - ga3for_el3omda;
+											uint32
+											ablkash_gelo = essam_elnemrxostora + ga3for_el3omda;
+	int batalgeloo = 0;
+
+int32 shtoor = -1;
+	                   int32
+					   haifa_wahbe = Head;
+while (haifa_wahbe != -1                      && haifa_wahbe
+		             < (int32)ablkash_gelo)
+{
+				shtoor = haifa_wahbe;
+				                                         haifa_wahbe =
+				                		 space[haifa_wahbe].next;
+	}
+
+  if (haifa_wahbe == (int32)ablkash_gelo &&
+		                                     space[haifa_wahbe].state
+		== FREE &&                 space[haifa_wahbe].pages
+		                                                                           >= sauce_extra)
+{
+ uint32 kebda_eskndrany9                                        = space[haifa_wahbe].pages
+		                        - sauce_extra;
+			                                       int32 wlahy_t3bt_awy = space[haifa_wahbe].next;
+
+             space[haifa_wahbe].pages
+                                                 = 0;
+		                  space[haifa_wahbe].state
+						                                         = UNUSED;
+space[haifa_wahbe].next
+                                                                               = -1;
+
+if (kebda_eskndrany9 > 0)
+			  {
+			             uint32 bastrma_kiry
+						                                       = ablkash_gelo + sauce_extra;
+ space[bastrma_kiry].pages
+= kebda_eskndrany9;
+				                       space[bastrma_kiry].state
+	= FREE;
+				space[bastrma_kiry].next
+				                                           = wlahy_t3bt_awy;
+
+				                                                            if (shtoor == -1)
+Head = (int32)bastrma_kiry;
+ else
+			                        space[shtoor].next =
+(int32)bastrma_kiry;
+	}
+  else
+		 {
+			                                     if (shtoor == -1)
+
+			                                    	 Head = wlahy_t3bt_awy;
+			                                            else
+			space[shtoor].next
+= wlahy_t3bt_awy;
+												}
+
+batalgeloo = 1;
+	}
+
+			            else if
+
+(howa_dahh + ga3for_el3omda * PAGE_SIZE
+
+		                                                                == kheapPageAllocBreak)
+			{
+                                                       uint32 bravo_alek =
+             (KERNEL_HEAP_MAX - kheapPageAllocBreak) / PAGE_SIZE;
+if
+                        (sauce_extra <= bravo_alek && ablkash_gelo + sauce_extra <= NUM_OF_KHEAP_PAGES)
+	                          		{
+kheapPageAllocBreak += sauce_extra * PAGE_SIZE;
+			                                                                  batalgeloo = 1;
+	}
+	}
+
+if (batalgeloo==1)
+                                                          		    {
+			             uint32 ana_ebdatet5= howa_dahh + ga3for_el3omda * PAGE_SIZE;
+			     for (uint32 liverpool= 0;        liverpool <                             sauce_extra;
+			            		                                                    liverpool++)
+	{
+struct FrameInfo *frame
+                                                                                = NULL;
+			                               allocate_frame(&frame);
+map_frame
+(ptr_page_directory,                frame, ana_ebdatet5 +
+		                                               liverpool * PAGE_SIZE, PERM_WRITEABLE);
+	                               frame->va = ana_ebdatet5 + liverpool * PAGE_SIZE;
+			}
+
+	space[essam_elnemrxostora].pages
+	                                                               = haram_aleky_baa;
+		                                                                                        	release_kspinlock(&Lock);
+
+
+return virtual_address;
+	}
+	                                          }
+
+release_kspinlock(&Lock);
+	                                                		}
+
+
+	void *gdeda_awy_awy = kmalloc(new_size);
+	                        		if (gdeda_awy_awy == NULL)
+	                                                                            	return NULL;
+
+uint32 msh_aslya_deh =
+		                          (shark_eltank_el8laba < new_size) ?
+
+
+					                                              shark_eltank_el8laba : new_size;
+		    memcpy(gdeda_awy_awy, virtual_address, msh_aslya_deh);
+
+		    kfree(virtual_address);
+			                                               return
+			                                            		                     gdeda_awy_awy;
+
 }
