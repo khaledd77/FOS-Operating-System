@@ -17,15 +17,15 @@
 
 The main functions required to implement IPC#2 are:
 
-| # | Function | Side & File Location |
-| :-: | :--- | :--- |
-| **1** | `ipc_broadcast` | ![USER SIDE](https://img.shields.io/badge/USER_SIDE-2F7DE1?style=flat-square) definitions TO DO: `lib/ipc.c` |
-| **2** | `ipc_get_mailbox` | ![KERNEL SIDE](https://img.shields.io/badge/KERNEL_SIDE-0E9F8E?style=flat-square) Declarations: `kern/ipc/ipc.h`<br>definitions TO DO: `kern/ipc/ipc.c` |
-| **3** | `sys_ipc_create_mailbox` | *(same as above — `kern/ipc/ipc.c`)* |
-| **4** | `sys_ipc_delete_mailbox` | *(same as above — `kern/ipc/ipc.c`)* |
-| **5** | `sys_ipc_connect` | *(same as above — `kern/ipc/ipc.c`)* |
-| **6** | `sys_ipc_disconnect` | *(same as above — `kern/ipc/ipc.c`)* |
-| **7** | `sys_ipc_broadcast` | *(same as above — `kern/ipc/ipc.c`)* |
+| # | Function | Side & File Location | status |
+| :-: | :--- | :--- | :--- |
+| **1** | `ipc_broadcast` | ![USER SIDE](https://img.shields.io/badge/USER_SIDE-2F7DE1?style=flat-square) definitions TO DO: `lib/ipc.c` | In Progress |
+| **2** | `ipc_get_mailbox` | ![KERNEL SIDE](https://img.shields.io/badge/KERNEL_SIDE-0E9F8E?style=flat-square) Declarations: `kern/ipc/ipc.h`<br>definitions TO DO: `kern/ipc/ipc.c` | In Progress |
+| **3** | `sys_ipc_create_mailbox` | *(same as above — `kern/ipc/ipc.c`)* | In Progress |
+| **4** | `sys_ipc_delete_mailbox` | *(same as above — `kern/ipc/ipc.c`)* | In Progress |
+| **5** | `sys_ipc_connect` | *(same as above — `kern/ipc/ipc.c`)* | In Progress |
+| **6** | `sys_ipc_disconnect` | *(same as above — `kern/ipc/ipc.c`)* | In Progress |
+| **7** | `sys_ipc_broadcast` | *(same as above — `kern/ipc/ipc.c`)* | In Progress |
 
 <div style="background-color: #FDF0D5; border-left: 5px solid #D98A0B; color: #12332E; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
   <strong style="color: #D98A0B;">NOTE:</strong> MOST of them are direct/small functions
