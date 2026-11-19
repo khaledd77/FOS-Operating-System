@@ -686,7 +686,11 @@ void sched_set_starv_thresh(uint32 starvThresh)
 	//Your code is here
 	//Comment the following line
 	//panic("sched_set_starv_thresh() is not implemented yet...!!");
+	acquire_kspinlock(&(ProcessQueues.qlock));
+	{
 	KhaledGhareeb_mesh_la2y_el_threshold_var = starvThresh;
+	}
+	release_kspinlock(&ProcessQueues.qlock);
 	return;
 }
 /************************************************************************************/
