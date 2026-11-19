@@ -66,7 +66,7 @@ fos_scheduler(void)
 	c->proc = 0;
 	c->scheduler_status = SCH_STARTED;
 	cpuclk_start();
-	
+
 	//This variable should be set to the next environment to be run (if any)
 	struct Env* next_env = NULL;
 
@@ -237,7 +237,25 @@ void sched_init_MLFQ(uint8 numOfLevels, uint8 *quantumOfEachLevel, uint32 starvT
 	{
 		//Your code is here
 		//Comment the following line
-		panic("sched_init_MLFQ() is not implemented yet...!!");
+		//panic("sched_init_MLFQ() is not implemented yet...!!");
+		acquire_kspinlock(&(ProcessQueues.qlock));
+		{
+			num_of_ready_queues = numOfLevels;
+						ProcessQueues.env_ready_queues = kmalloc(numOfLevels * sizeof(struct Env_Queue));
+						quantums = kmalloc(numOfLevels * sizeof(uint8));
+						if (ProcessQueues.env_ready_queues == NULL)
+						    panic("Failed to allocate ready queues");
+						if (quantums == NULL)
+							panic("Failed to allocate quantums");
+						for (int i = 0; i < numOfLevels; i++)
+						{
+						    quantums[i] = quantumOfEachLevel[i];
+						    init_queue(&(ProcessQueues.env_ready_queues[i]));
+						}
+		}
+		release_kspinlock(&ProcessQueues.qlock);
+			sched_set_starv_thresh(starvThresh);
+
 
 	}
 
