@@ -343,7 +343,46 @@ struct Env* fos_scheduler_MLFQ()
 	//TODO: [PROJECT'26.IM#3] CPU SCHEDULING - [3] fos_scheduler_MLFQ
 	//Your code is here
 	//Comment the following line
-	panic("fos_scheduler_MLFQ() is not implemented yet...!!");
+	//panic("fos_scheduler_MLFQ() is not implemented yet...!!");
+	struct Env *curenv = get_cpu_proc();
+	if(curenv != NULL) {
+			if (curenv->priority < num_of_ready_queues - 1) {
+				curenv->priority++;
+			sched_insert_ready(curenv);
+			} else {
+				if(quantums[num_of_ready_queues - 1] > 0) {
+					sched_insert_ready(curenv);
+				} else {
+
+				}
+			}
+
+	} else {
+
+	}
+	int morthan_ahmed_morthan = 0;
+	struct Env *next_env = NULL;
+	while(morthan_ahmed_morthan != num_of_ready_queues) {
+		if(queue_size(&ProcessQueues.env_ready_queues[morthan_ahmed_morthan]) != 0) {
+			next_env = dequeue(&ProcessQueues.env_ready_queues[morthan_ahmed_morthan]);
+			break;
+		}
+		morthan_ahmed_morthan = morthan_ahmed_morthan + 1;
+	}
+	if(next_env != NULL) {
+	uint8  time = quantums[next_env->priority];
+	if(time > 0) {
+		cpuclk_set_counter(time);
+		cpuclk_start();
+	} else {
+	   cpuclk_stop();
+
+	}
+	} else {
+
+	}
+	return next_env;
+
 }
 
 //=========================
