@@ -139,7 +139,7 @@ struct Env {
 	//==================
 	/*GENERAL INFO...*/
 	//==================
-	uint64 KhaledGHareeb_tick;
+	uint64 Kh17Ghareeb7lEd_tick;
 	int32 env_id;				// Unique environment identifier
 	int32 env_parent_id;		// env_id of this env's parent
 	unsigned env_status;		// Status of the environment

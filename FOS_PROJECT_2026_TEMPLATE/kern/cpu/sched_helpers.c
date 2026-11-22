@@ -142,7 +142,7 @@ void sched_insert_ready(struct Env* env)
 		env->env_status = ENV_READY ;
 		enqueue(&(ProcessQueues.env_ready_queues[env->priority]), env);
 		env->isExpandedBefore = env->priority;
-		env->KhaledGHareeb_tick = read_tsc();
+		env->Kh17Ghareeb7lEd_tick=read_tsc( );
 	}
 }
 
@@ -687,12 +687,12 @@ void sched_set_starv_thresh(uint32 starvThresh)
 	//Your code is here
 	//Comment the following line
 	//panic("sched_set_starv_thresh() is not implemented yet...!!");
-	acquire_kspinlock(&(ProcessQueues.qlock));
+	acquire_kspinlock(&(ProcessQueues.qlock  ));
 	{
-	KhaledGhareeb_mesh_la2y_el_threshold_var = starvThresh;
+		   Kh17Ghareeb7lEd_threshold   =starvThresh ;
 	}
-	release_kspinlock(&ProcessQueues.qlock);
-	return;
+	release_kspinlock(&ProcessQueues.qlock ) ;
+	 return ;
 }
 /************************************************************************************/
 

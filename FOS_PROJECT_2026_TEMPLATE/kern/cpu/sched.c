@@ -240,21 +240,27 @@ void sched_init_MLFQ(uint8 numOfLevels, uint8 *quantumOfEachLevel, uint32 starvT
 		//panic("sched_init_MLFQ() is not implemented yet...!!");
 		acquire_kspinlock(&(ProcessQueues.qlock));
 		{
-			num_of_ready_queues = numOfLevels;
-						ProcessQueues.env_ready_queues = kmalloc(numOfLevels * sizeof(struct Env_Queue));
-						quantums = kmalloc(numOfLevels * sizeof(uint8));
-						if (ProcessQueues.env_ready_queues == NULL)
-						    panic("Failed to allocate ready queues");
-						if (quantums == NULL)
-							panic("Failed to allocate quantums");
-						for (int i = 0; i < numOfLevels; i++)
+			num_of_ready_queues=numOfLevels;
+						ProcessQueues.env_ready_queues=kmalloc(numOfLevels*sizeof(struct Env_Queue ) );
+						quantums=kmalloc(numOfLevels*sizeof(uint8));
+						if(   ProcessQueues.env_ready_queues==NULL)
 						{
-						    quantums[i] = quantumOfEachLevel[i];
-						    init_queue(&(ProcessQueues.env_ready_queues[i]));
+
+						    panic("  Failed to allocate ready queues");
+						}
+						if(quantums==NULL   )
+						{
+
+							panic(" Failed to allocate quantums ");
+						}
+						for(int Kh17Ghareeb7lEd_i=0; Kh17Ghareeb7lEd_i<numOfLevels;   Kh17Ghareeb7lEd_i++)
+						{
+						    quantums[Kh17Ghareeb7lEd_i ]=quantumOfEachLevel[Kh17Ghareeb7lEd_i ];
+						    init_queue(&( ProcessQueues.env_ready_queues[ Kh17Ghareeb7lEd_i ] ));
 						}
 		}
-		release_kspinlock(&ProcessQueues.qlock);
-			sched_set_starv_thresh(starvThresh);
+		release_kspinlock(&ProcessQueues.qlock );
+			   sched_set_starv_thresh( starvThresh) ;
 
 
 	}
@@ -344,15 +350,20 @@ struct Env* fos_scheduler_MLFQ()
 	//Your code is here
 	//Comment the following line
 	//panic("fos_scheduler_MLFQ() is not implemented yet...!!");
-	struct Env *curenv = get_cpu_proc();
-	if(curenv != NULL) {
-			if (curenv->priority < num_of_ready_queues - 1) {
-				curenv->priority++;
-			sched_insert_ready(curenv);
-			} else {
-				if(quantums[num_of_ready_queues - 1] > 0) {
-					sched_insert_ready(curenv);
-				} else {
+	struct Env *Kh17Ghareeb7lEd_curenv=get_cpu_proc(   );
+	if(  Kh17Ghareeb7lEd_curenv!=NULL)
+	{
+			if ( Kh17Ghareeb7lEd_curenv->priority <num_of_ready_queues - 1 )
+			{
+				Kh17Ghareeb7lEd_curenv->priority =Kh17Ghareeb7lEd_curenv->priority + 1 ;
+			sched_insert_ready( Kh17Ghareeb7lEd_curenv) ;
+			} else
+			{
+				if(quantums[num_of_ready_queues - 1]>0 )
+				{
+					 sched_insert_ready(  Kh17Ghareeb7lEd_curenv) ;
+				} else
+				{
 
 				}
 			}
@@ -360,28 +371,34 @@ struct Env* fos_scheduler_MLFQ()
 	} else {
 
 	}
-	int morthan_ahmed_morthan = 0;
-	struct Env *next_env = NULL;
-	while(morthan_ahmed_morthan != num_of_ready_queues) {
-		if(queue_size(&ProcessQueues.env_ready_queues[morthan_ahmed_morthan]) != 0) {
-			next_env = dequeue(&ProcessQueues.env_ready_queues[morthan_ahmed_morthan]);
-			break;
+	int Kh17Ghareeb7lEd_ii=0;
+	struct Env *Kh17Ghareeb7lEd_next_env=NULL  ;
+	while ( Kh17Ghareeb7lEd_ii!=num_of_ready_queues )
+	{
+		if(queue_size( &ProcessQueues.env_ready_queues[Kh17Ghareeb7lEd_ii])!=0 )
+		{
+			Kh17Ghareeb7lEd_next_env=dequeue(&ProcessQueues.env_ready_queues[Kh17Ghareeb7lEd_ii]  );
+			 break ;
 		}
-		morthan_ahmed_morthan = morthan_ahmed_morthan + 1;
+		Kh17Ghareeb7lEd_ii=Kh17Ghareeb7lEd_ii + 1  ;
 	}
-	if(next_env != NULL) {
-	uint8  time = quantums[next_env->priority];
-	if(time > 0) {
-		cpuclk_set_counter(time);
-		cpuclk_start();
-	} else {
-	   cpuclk_stop();
+	if(Kh17Ghareeb7lEd_next_env!=NULL  )
+	{
+	uint8  Kh17Ghareeb7lEd_time=quantums[  Kh17Ghareeb7lEd_next_env->priority] ;
+	if(Kh17Ghareeb7lEd_time>0)
+	{
+	cpuclk_set_counter( Kh17Ghareeb7lEd_time );
+		cpuclk_start( );
+	} else
+	{
+	   cpuclk_stop( );
 
 	}
-	} else {
+	} else
+	{
 
 	}
-	return next_env;
+	return Kh17Ghareeb7lEd_next_env ;
 
 }
 
@@ -421,23 +438,26 @@ void clock_interrupt_handler(struct Trapframe* tf)
 		//Your code is here
 		//Comment the following line
 		//panic("clock_interrupt_handler() is not implemented yet...!!");
-		acquire_kspinlock(&ProcessQueues.qlock); {
-			for(int i = 0; i < num_of_ready_queues; i++) {
-				if(i==0) continue;
-				struct Env_Queue *q = &ProcessQueues.env_ready_queues[i];
-				struct Env *E;
-				LIST_FOREACH(E, q, Env)
+		acquire_kspinlock( &ProcessQueues.qlock);
+		{
+			for(int Kh17Ghareeb7lEd_i =0; Kh17Ghareeb7lEd_i<num_of_ready_queues;Kh17Ghareeb7lEd_i++)
+			{
+				if(Kh17Ghareeb7lEd_i==0) continue;
+				struct Env_Queue *Kh17Ghareeb7lEd_q= &ProcessQueues.env_ready_queues[ Kh17Ghareeb7lEd_i];
+				struct Env *Kh17Ghareeb7lEd_E ;
+				LIST_FOREACH(Kh17Ghareeb7lEd_E ,Kh17Ghareeb7lEd_q,Env)
 				{
-				    if(read_tsc() - E->KhaledGHareeb_tick > KhaledGhareeb_mesh_la2y_el_threshold_var) {
-				    	sched_remove_ready(E);
-				    	E->priority = E->priority - 1;
-				    	sched_insert_ready(E);
+				    if(read_tsc()-Kh17Ghareeb7lEd_E->Kh17Ghareeb7lEd_tick> Kh17Ghareeb7lEd_threshold )
+				    {
+				    	 sched_remove_ready(Kh17Ghareeb7lEd_E  ) ;
+				    Kh17Ghareeb7lEd_E->priority =Kh17Ghareeb7lEd_E->priority - 1 ;
+				       sched_insert_ready(  Kh17Ghareeb7lEd_E);
 				    }
 				}
 
 			}
 		}
-		release_kspinlock(&ProcessQueues.qlock);
+		release_kspinlock(&ProcessQueues.qlock );
 
 	}
 
