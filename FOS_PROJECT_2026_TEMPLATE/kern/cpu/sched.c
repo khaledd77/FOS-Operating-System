@@ -428,7 +428,7 @@ void clock_interrupt_handler(struct Trapframe* tf)
 				struct Env *E;
 				LIST_FOREACH(E, q, Env)
 				{
-				    if(timer_ticks() - E->KhaledGHareeb_tick > KhaledGhareeb_mesh_la2y_el_threshold_var) {
+				    if(read_tsc() - E->KhaledGHareeb_tick > KhaledGhareeb_mesh_la2y_el_threshold_var) {
 				    	sched_remove_ready(E);
 				    	E->priority = E->priority - 1;
 				    	sched_insert_ready(E);

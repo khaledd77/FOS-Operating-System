@@ -142,6 +142,7 @@ void sched_insert_ready(struct Env* env)
 		env->env_status = ENV_READY ;
 		enqueue(&(ProcessQueues.env_ready_queues[env->priority]), env);
 		env->isExpandedBefore = env->priority;
+		env->KhaledGHareeb_tick = read_tsc();
 	}
 }
 
