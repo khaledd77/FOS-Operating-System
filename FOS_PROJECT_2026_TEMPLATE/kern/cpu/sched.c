@@ -420,7 +420,25 @@ void clock_interrupt_handler(struct Trapframe* tf)
 		//TODO: [PROJECT'26.IM#3] CPU SCHEDULING - [4] clock_interrupt_handler
 		//Your code is here
 		//Comment the following line
-		panic("clock_interrupt_handler() is not implemented yet...!!");
+		//panic("clock_interrupt_handler() is not implemented yet...!!");
+		acquire_kspinlock(&ProcessQueues.qlock); {
+			for(int i = 0; i < num_of_ready_queues; i++) {
+				if(i==0) continue;
+				struct Env_Queue *q = &ProcessQueues.env_ready_queues[i];
+				struct Env *E;
+				LIST_FOREACH(E, q, Env)
+				{
+				    if(timer_ticks() - E->KhaledGHareeb_tick > KhaledGhareeb_mesh_la2y_el_threshold_var) {
+				    	sched_remove_ready(E);
+				    	E->priority = E->priority - 1;
+				    	sched_insert_ready(E);
+				    }
+				}
+
+			}
+		}
+		release_kspinlock(&ProcessQueues.qlock);
+
 	}
 
 	/********DON'T CHANGE THESE LINES***********/
