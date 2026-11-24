@@ -17,15 +17,15 @@
 
 The main functions required to implement IPC#2 are:
 
-| # | Function | Side & File Location | status |
-| :-: | :--- | :--- | :--- |
-| **1** | `ipc_broadcast` | ![USER SIDE](https://img.shields.io/badge/USER_SIDE-2F7DE1?style=flat-square) definitions TO DO: `lib/ipc.c` | In Progress |
-| **2** | `ipc_get_mailbox` | ![KERNEL SIDE](https://img.shields.io/badge/KERNEL_SIDE-0E9F8E?style=flat-square) Declarations: `kern/ipc/ipc.h`<br>definitions TO DO: `kern/ipc/ipc.c` | In Progress |
-| **3** | `sys_ipc_create_mailbox` | *(same as above — `kern/ipc/ipc.c`)* | In Progress |
-| **4** | `sys_ipc_delete_mailbox` | *(same as above — `kern/ipc/ipc.c`)* | In Progress |
-| **5** | `sys_ipc_connect` | *(same as above — `kern/ipc/ipc.c`)* | In Progress |
-| **6** | `sys_ipc_disconnect` | *(same as above — `kern/ipc/ipc.c`)* | In Progress |
-| **7** | `sys_ipc_broadcast` | *(same as above — `kern/ipc/ipc.c`)* | In Progress |
+| # | Function | Side & File Location | status | testing |
+| :-: | :--- | :--- | :--- | :--- |
+| **1** | `ipc_broadcast` | ![USER SIDE](https://img.shields.io/badge/USER_SIDE-2F7DE1?style=flat-square) definitions TO DO: `lib/ipc.c` | In Progress | not tested |
+| **2** | `ipc_get_mailbox` | ![KERNEL SIDE](https://img.shields.io/badge/KERNEL_SIDE-0E9F8E?style=flat-square) Declarations: `kern/ipc/ipc.h`<br>definitions TO DO: `kern/ipc/ipc.c` | In Progress | not tested |
+| **3** | `sys_ipc_create_mailbox` | *(same as above — `kern/ipc/ipc.c`)* | In Progress | not tested |
+| **4** | `sys_ipc_delete_mailbox` | *(same as above — `kern/ipc/ipc.c`)* | In Progress | not tested |
+| **5** | `sys_ipc_connect` | *(same as above — `kern/ipc/ipc.c`)* | In Progress | not tested |
+| **6** | `sys_ipc_disconnect` | *(same as above — `kern/ipc/ipc.c`)* | In Progress | not tested |
+| **7** | `sys_ipc_broadcast` | *(same as above — `kern/ipc/ipc.c`)* | In Progress | not tested |
 
 <div style="background-color: #FDF0D5; border-left: 5px solid #D98A0B; color: #12332E; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
   <strong style="color: #D98A0B;">NOTE:</strong> MOST of them are direct/small functions
@@ -262,19 +262,6 @@ int ipc_disconnect(uint32 mailboxHandle)
 ```c
 int sys_ipc_create_mailbox(char *mailboxName)
 ```
-
-<strong style="color: #2F7DE1;">Description:</strong>
-* Allocate a new Mailbox and a new MailboxHandle for the given env
-* Initialize their fields
-* Add each one to the corresponding list (Mailbox at Kernel, MailboxHandle at Env)
-
-<strong style="color: #E0584A;">Return:</strong>
-* If success: handle (i.e. address of the allocated handle after masking-out its msb to make it +ve)
-* `E_MB_EXIST`: if mailbox exists in the list
-* `E_MB_LIST_FULL`: if mailbox list is full
-* `E_MB_HANDLES_FULL`: if list of handles for this env is full
-* `E_NO_MEM`: if failed to allocate a new mailbox
-
 </div>
 
 <div style="border-left: 5px solid #0E9F8E; padding-left: 16px; margin: 22px 0;">
@@ -285,22 +272,6 @@ int sys_ipc_create_mailbox(char *mailboxName)
 ```c
 int sys_ipc_delete_mailbox(uint32 mailboxHandle)
 ```
-
-<strong style="color: #2F7DE1;">Description:</strong>
-* Get mailbox object using its handle (use `ipc_get_mailbox()`)
-* Destroy all messages in the queue
-* Unregister (disconnect) all registered senders & receivers by removing this mailbox from their list of handles (Hints: Use `envid2env()`. Use `free_mailbox_handle()`)
-* Send `MSG_SEND_INV_MB` to all blocked senders at their local mailboxes
-* Send `MSG_RCV_INV_MB` to all blocked receivers at their local mailboxes
-* Awaken all blocked senders and receivers (if any)
-* Remove mailbox from the list & Reset its members (name, ownerID,…)
-* Delete its object
-
-<strong style="color: #E0584A;">Return:</strong>
-* `0` on success
-* `E_MB_NOT_EXIST` if mailbox handle not exist
-* `E_MB_INV_OWNER` if invalid owner
-
 </div>
 
 <div style="border-left: 5px solid #0E9F8E; padding-left: 16px; margin: 22px 0;">
@@ -311,19 +282,6 @@ int sys_ipc_delete_mailbox(uint32 mailboxHandle)
 ```c
 int sys_ipc_connect(uint32 ownerID, char *mailboxName, uint8 connectType)
 ```
-
-<strong style="color: #2F7DE1;">Description:</strong>
-* Search the Mailbox List for the given name & owner
-* Register the env in the corresponding array of mailbox (according to connectType)
-* Register the mailbox (its VA) and connection type in the list of handles of the current env
-* Hint: use `allocate_mailbox_handle()`
-
-<strong style="color: #E0584A;">Return:</strong>
-* If success: handle (i.e. address of the allocated handle after masking-out its msb to make it +ve)
-* `E_MB_NOT_EXIST`: if mailbox not exists in the list
-* `E_MB_INV_REQUEST`: if the env is the owner of the mailbox
-* `E_MB_HANDLES_FULL`: if list of handles for this env is full
-
 </div>
 
 <div style="border-left: 5px solid #0E9F8E; padding-left: 16px; margin: 22px 0;">
@@ -334,18 +292,6 @@ int sys_ipc_connect(uint32 ownerID, char *mailboxName, uint8 connectType)
 ```c
 int sys_ipc_disconnect(uint32 mailboxHandle, uint8 connectType)
 ```
-
-<strong style="color: #2F7DE1;">Description:</strong>
-* Get mailbox object using its handle (use `ipc_get_mailbox()`)
-* Unregister the env from the corresponding array in mailbox (based on connectType)
-* Remove it from the env list of handles (remember to free the handle object)
-
-<strong style="color: #E0584A;">Return:</strong>
-* `0` on success
-* `E_MB_NOT_EXIST` if mailbox handle not exist
-* `E_MB_INV_REQUEST`: if the env is the owner of the mailbox
-* `E_MB_INV_REQUEST`: if the env is not registered in the mailbox
-
 </div>
 
 <div style="border-left: 5px solid #0E9F8E; padding-left: 16px; margin: 22px 0;">
@@ -356,20 +302,6 @@ int sys_ipc_disconnect(uint32 mailboxHandle, uint8 connectType)
 ```c
 int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox *mb)
 ```
-
-<strong style="color: #2F7DE1;">Description:</strong>
-* Get mailbox object using the info from the given handle. “mb” is a return param (passed by reference)
-* Check the list of handles of the current env for the given handle (after setting its msb to 1) by validating the address of mailbox Handle vs address of each list element
-* Get corresponding mailbox from the handle
-* Validate the connection type by applying the correct check
-* If owner: validate ownership! Else, check the array of registered senders/receivers
-
-<strong style="color: #E0584A;">Return:</strong>
-* `0` on success
-* `E_MB_NOT_EXIST` if mailbox handle not exist
-* `E_MB_INV_OWNER` if invalid owner
-* `E_MB_INV_REQUEST`: if the env is not registered in the mailbox
-
 </div>
 
 <div style="border-left: 5px solid #2F7DE1; padding-left: 16px; margin: 22px 0;">
@@ -380,15 +312,6 @@ int ipc_get_mailbox(uint32 mailboxHandle, struct Mailbox *mb)
 ```c
 int ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
 ```
-
-<strong style="color: #2F7DE1;">Description:</strong>
-* Validate the message by
-  * Checking its length vs max allowed length
-  * Validate senderID & receiverID of the msg to be set correctly (sender = current env, receiver = `UINT_MAX`)
-  * If not valid: return `E_MB_OPER_FAILED`
-* Call `sys_ipc_broadcast()`
-* Panic if it returns error
-
 </div>
 
 <div style="border-left: 5px solid #0E9F8E; padding-left: 16px; margin: 22px 0;">
@@ -399,17 +322,4 @@ int ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
 ```c
 int sys_ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
 ```
-
-<strong style="color: #2F7DE1;">Description:</strong>
-* Get mailbox object using its handle (use `ipc_get_mailbox()`)
-* For each registered receiver at this mailbox
-  * Skip the env if its local mailbox is full
-  * Copy message data to a new message at kernel (during copy: take care of the message type)
-  * Enqueue the new message to the local mailbox of the env and wake-up it (if blocked)
-
-<strong style="color: #E0584A;">Return:</strong>
-* on success: number of env that failed to send the message to them
-* `E_MB_NOT_EXIST` if mailbox handle not exist
-* `E_MB_INV_REQUEST`: if the env is not registered in the mailbox as a sender
-
 </div>
