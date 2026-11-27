@@ -13,12 +13,14 @@
 /********************/
 int ipc_create_data_message(uint8 *data, uint16 length, struct Message* msg)
 {
+	//bytakd men 7agm elmessage
 	if (length > MSG_MAX_SIZE)
 		{
 			msg->type = MSG_NULL;
 			msg->length = 0;
 			return E_MB_INV_MSG;
 		}
+	//lo 3da elvalidation hy3ml elmessage
 		msg->type = MSG_DATA;
 		msg->length = length;
 		for (int i = 0; i < length; i++)
@@ -31,22 +33,23 @@ int ipc_create_data_message(uint8 *data, uint16 length, struct Message* msg)
 }
 int ipc_send(uint32 destMailboxHandle, struct Message *msg)
 {
-	if (msg == NULL)
-	    {
+	//btakn en elmessage mesh null
+	if (msg == NULL){
 	        return E_MB_OPER_FAILED;
 	    }
-	if (msg->length > MSG_MAX_SIZE )
-		{
+	//btakd mn 7agmha
+	if (msg->length > MSG_MAX_SIZE ){
 			return E_MB_OPER_FAILED;
 		}
-	if(msg->senderID != myEnv->env_id)
-      	{
+	//btakd en elmrsl ho el env elly oaaf 3leha
+	if(msg->senderID != myEnv->env_id){
 			return E_MB_OPER_FAILED;
 	    }
-		int ret = sys_ipc_send(destMailboxHandle, msg);
-		if (ret != 0)
+	//bynady elfun & btakn men elly rg3th
+		int aykalam = sys_ipc_send(destMailboxHandle, msg);
+		if (aykalam != 0)
 		{
-			panic("ipc_send: sys_ipc_send failed with error %d", ret);
+			panic("ipc_send: sys_ipc_send failed with error %d", aykalam);
 		}
 		return 0;
 
@@ -54,30 +57,45 @@ int ipc_send(uint32 destMailboxHandle, struct Message *msg)
 }
 int ipc_receive(uint32 srcMailboxHandle, struct Message *msg)
 {
-	if (msg == NULL)
-	    {
+	//btakd enha mesh b null
+	if (msg == NULL){
 	      	return E_MB_OPER_FAILED;
 	    }
-	if (msg->length > MSG_MAX_SIZE || (msg->receiverID != myEnv->env_id && msg->receiverID != UINT_MAX))
-		{
+	//btakd men el size
+	if (msg->length > MSG_MAX_SIZE ){
 			return E_MB_OPER_FAILED;
 		}
-		int ret = sys_ipc_receive(srcMailboxHandle, msg);
-		if (ret != 0)
+	//other validations
+	if (msg->receiverID != myEnv->env_id && msg->receiverID != UINT_MAX){
+				return E_MB_OPER_FAILED;
+			}
+	//bynady el fun & ytakd men elly rg3th
+		int ayhaga = sys_ipc_receive(srcMailboxHandle, msg);
+		if (ayhaga != 0)
 		{
-			panic("ipc_receive: sys_ipc_receive failed with error %d", ret);
+			panic("ipc_receive: sys_ipc_receive failed with error %d", ayhaga);
 		}
 		return 0;
 
 
 }
+//==============================================================================================
+//===================================ipc_broadcast==============================================
+//==============================================================================================
 int ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
 {
 	//TODO: [PROJECT'26.IM#5] IPC#2 - [6] ipc_broadcast
 	//Your code is here
 	//Comment the following line
-	panic("ipc_broadcast() is not implemented yet...!!");
-
+	//panic("ipc_broadcast() is not implemented yet...!!");
+	if (msg == NULL || msg->receiverID != UINT_MAX || msg->length > MSG_MAX_SIZE || msg->senderID != myEnv->env_id){
+		return E_MB_OPER_FAILED;
+	}
+	int retur = sys_ipc_broadcast(destMailboxHandle, msg);
+	if (retur < 0){
+		panic("sys_ipc_broadcast() returned an error :(");
+	}
+	return retur;
 }
 
 /******************************************************************************/
