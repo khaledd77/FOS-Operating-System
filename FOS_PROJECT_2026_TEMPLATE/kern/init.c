@@ -27,6 +27,7 @@
 #include <kern/tests/test_commands.h>
 #include <kern/disk/pagefile_manager.h>
 #include <kern/conc/bigkernellock.h>
+#include <kern/ipc/ipc.h>
 
 extern int sys_calculate_free_frames();
 
@@ -78,6 +79,7 @@ void FOS_initialize()
 #if USE_KHEAP
 		kheap_init();
 		sharing_init();
+		ipc_init();
 #endif
 		fault_handler_init();
 		set_uheap_strategy(UHP_PLACE_CUSTOMFIT);
