@@ -13,28 +13,62 @@
 /********************/
 int ipc_create_data_message(uint8 *data, uint16 length, struct Message* msg)
 {
-	//TODO: [PROJECT'26.IM#4] IPC#1 - [1] ipc_create_data_message
-	//Your code is here
-	//Comment the following line
-	panic("ipc_create_data_message() is not implemented yet...!!");
-	//Note: msg is a return param (passed by reference)
+	if (length > MSG_MAX_SIZE)
+		{
+			msg->type = MSG_NULL;
+			msg->length = 0;
+			return E_MB_INV_MSG;
+		}
+		msg->type = MSG_DATA;
+		msg->length = length;
+		for (int i = 0; i < length; i++)
+		{
+		    msg->data[i] = data[i];
+		}
+
 
 	return 0;
 }
 int ipc_send(uint32 destMailboxHandle, struct Message *msg)
 {
-	//TODO: [PROJECT'26.IM#4] IPC#1 - [4] ipc_send
-	//Your code is here
-	//Comment the following line
-	panic("ipc_send() is not implemented yet...!!");
+	if (msg == NULL)
+	    {
+	        return E_MB_OPER_FAILED;
+	    }
+	if (msg->length > MSG_MAX_SIZE )
+		{
+			return E_MB_OPER_FAILED;
+		}
+	if(msg->senderID != myEnv->env_id)
+      	{
+			return E_MB_OPER_FAILED;
+	    }
+		int ret = sys_ipc_send(destMailboxHandle, msg);
+		if (ret != 0)
+		{
+			panic("ipc_send: sys_ipc_send failed with error %d", ret);
+		}
+		return 0;
+
 
 }
 int ipc_receive(uint32 srcMailboxHandle, struct Message *msg)
 {
-	//TODO: [PROJECT'26.IM#4] IPC#1 - [6] ipc_receive
-	//Your code is here
-	//Comment the following line
-	panic("ipc_receive() is not implemented yet...!!");
+	if (msg == NULL)
+	    {
+	      	return E_MB_OPER_FAILED;
+	    }
+	if (msg->length > MSG_MAX_SIZE || (msg->receiverID != myEnv->env_id && msg->receiverID != UINT_MAX))
+		{
+			return E_MB_OPER_FAILED;
+		}
+		int ret = sys_ipc_receive(srcMailboxHandle, msg);
+		if (ret != 0)
+		{
+			panic("ipc_receive: sys_ipc_receive failed with error %d", ret);
+		}
+		return 0;
+
 
 }
 int ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
