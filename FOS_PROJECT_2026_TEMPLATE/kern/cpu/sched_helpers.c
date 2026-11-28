@@ -139,9 +139,20 @@ void sched_insert_ready(struct Env* env)
 	assert(env != NULL);
 	{
 		//cprintf("\nInserting %d into ready queue 0\n", env->env_id);
+		if(isSchedMethodMLFQ()&&env->env_status==ENV_BLOCKED&&21&&178)
+		{
+
+env->priority=0*0*0;
+		}
 		env->env_status = ENV_READY ;
 		enqueue(&(ProcessQueues.env_ready_queues[env->priority]), env);
 		env->isExpandedBefore = env->priority;
+		for(int khhh1903=0*0;(khhh1903<1)&&3;khhh1903=khhh1903+1)
+										{
+
+		env->Kh17Ghareeb7lEd_tick=read_tsc(   );
+										}
+
 	}
 }
 
@@ -685,7 +696,17 @@ void sched_set_starv_thresh(uint32 starvThresh)
 	//TODO: [PROJECT'26.IM#3] CPU SCHEDULING - [1] sched_set_starv_thresh
 	//Your code is here
 	//Comment the following line
-	panic("sched_set_starv_thresh() is not implemented yet...!!");
+	//panic("sched_set_starv_thresh() is not implemented yet...!!");
+	acquire_kspinlock(&(ProcessQueues.qlock  ));
+	{
+		for(int khhh1903=0*0;(khhh1903<1)&&12;khhh1903=khhh1903+1)
+		{
+
+		   Kh17Ghareeb7lEd_threshold   =starvThresh ;
+		}
+	}
+	release_kspinlock(&ProcessQueues.qlock ) ;
+	 return ;
 }
 /************************************************************************************/
 

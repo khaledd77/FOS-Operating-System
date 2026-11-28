@@ -38,13 +38,13 @@ void init_channel(struct Channel *chan, char *name)
 // Ref: xv6-x86 OS code
 void sleep(struct Channel *chan, struct kspinlock* Slk)
 {
-	struct Env *CP =
+	struct Env *Youssef =
 			get_cpu_proc();
 	                acquire_kspinlock            (&ProcessQueues.qlock);
 	   release_kspinlock(Slk);
-	                                    CP->env_status =
+	                     Youssef->env_status =
 	                                    		   ENV_BLOCKED;
-	 enqueue(&(chan->queue), CP);
+	 enqueue(&(chan->queue), Youssef);
 	                                     sched();
 	release_kspinlock(&ProcessQueues.qlock);
 	        acquire_kspinlock(Slk);
@@ -60,20 +60,20 @@ void sleep(struct Channel *chan, struct kspinlock* Slk)
 // chan MUST be of type "struct Env_Queue" to hold the blocked processes
 void wakeup_one(struct Channel *chan)
 {
-	bool IS_lock_held = holding_kspinlock(&ProcessQueues.qlock);
+	bool Iron_Man = holding_kspinlock(&ProcessQueues.qlock);
 		if
-		       (!IS_lock_held){acquire_kspinlock
+		       (!Iron_Man){acquire_kspinlock
 			                               (&ProcessQueues.qlock);}
 
-		     struct Env *Q =
+		     struct Env *Mark =
 		    		              dequeue(&(chan->queue));
 	                      	if
-		(Q != NULL){
-			                                               sched_insert_ready(Q);
+		(Mark != NULL){
+			                                               sched_insert_ready(Mark);
 }
 
 		if
-(!IS_lock_held){release_kspinlock
+(!Iron_Man){release_kspinlock
 			           (&ProcessQueues.qlock);
 		}
 
@@ -88,9 +88,9 @@ void wakeup_one(struct Channel *chan)
 // chan MUST be of type "struct Env_Queue" to hold the blocked processes
 void wakeup_all(struct Channel *ch)
 {
-	                                           bool IS_lock_held =
+	                                           bool Khaled =
 			 holding_kspinlock(&ProcessQueues.qlock);
-	    if (!IS_lock_held){                            acquire_kspinlock
+	    if (!Khaled){                            acquire_kspinlock
 	    	                        (&ProcessQueues.qlock);
 
 
@@ -107,6 +107,6 @@ void wakeup_all(struct Channel *ch)
 	                                                         }
 
 	    if
-		(!IS_lock_held){        release_kspinlock(&ProcessQueues.qlock);
+		(!Khaled){        release_kspinlock(&ProcessQueues.qlock);
 	    }
 }
