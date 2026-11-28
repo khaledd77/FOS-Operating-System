@@ -244,6 +244,7 @@ int sys_ipc_delete_mailbox(uint32 mailboxHandle)
 	//TODO: [PROJECT'26.IM#5] IPC#2 - [2] sys_ipc_delete_mailbox
 	//Your code is here
 	//Comment the following line
+	//panic("sys_ipc_delete_mailbox() is not implemented yet...!!");
 	struct Env* e = get_cpu_proc();
 	acquire_kspinlock(&mailbox_list_lock);
 	acquire_kspinlock(&e->mailboxHandles.handleslock);
@@ -474,7 +475,9 @@ int sys_ipc_disconnect(uint32 mailboxHandle)
 	release_kspinlock(&mailbox_list_lock);
 	return 0;
 }
-
+//==============================================================================================
+//===================================sys_ipc_broadcast==========================================
+//==============================================================================================
 int sys_ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
 {
 	//TODO: [PROJECT'26.IM#5] IPC#2 - [7] sys_ipc_broadcast

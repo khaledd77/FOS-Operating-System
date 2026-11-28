@@ -17,15 +17,15 @@
 
 The main functions required to implement IPC#2 are:
 
-| # | Function | status | testing | dirty |
-| :-: | :--- | :--- | :--- |:--- |
-| **1** | `ipc_broadcast` | DONE | not tested | NO |
-| **2** | `ipc_get_mailbox` | DONE | not tested | NO |
-| **3** | `sys_ipc_create_mailbox` | DONE | not tested | NO |
-| **4** | `sys_ipc_delete_mailbox` | In Progress | not tested | NO |
-| **5** | `sys_ipc_connect` | DONE | not tested | NO |
-| **6** | `sys_ipc_disconnect` | DONE | not tested | NO |
-| **7** | `sys_ipc_broadcast` | In Progress | not tested | NO |
+| # | Function | status | testing |
+| :-: | :--- | :--- | :--- |
+| **1** | `ipc_broadcast` | DONE | not tested |
+| **2** | `ipc_get_mailbox` | DONE | not tested |
+| **3** | `sys_ipc_create_mailbox` | DONE | not tested |
+| **4** | `sys_ipc_delete_mailbox` | DONE | not tested |
+| **5** | `sys_ipc_connect` | DONE | not tested |
+| **6** | `sys_ipc_disconnect` | DONE | not tested |
+| **7** | `sys_ipc_broadcast` | In Progress | not tested |
 
 <div style="background-color: #FDF0D5; border-left: 5px solid #D98A0B; color: #12332E; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
   <strong style="color: #D98A0B;">NOTE:</strong> MOST of them are direct/small functions
