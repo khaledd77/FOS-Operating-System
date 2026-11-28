@@ -90,7 +90,7 @@ KERN_BINFILES := $(patsubst %.c, $(OBJDIR)/%, $(KERN_BINFILES))
 
 # How to build kernel object files
 $(OBJDIR)/kern/%.o: kern/%.c
-	@echo + cc $<
+		@echo + cc $<			
 	@mkdir -p $(@D)
 	$(V)$(CC) -nostdinc $(KERN_CFLAGS) -c -o $@ $<
 
