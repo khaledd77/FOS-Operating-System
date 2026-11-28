@@ -922,17 +922,17 @@ void* create_user_kern_stack(uint32* ptr_user_page_directory)
     //Comment the following line
     //panic("create_user_kern_stack() is not implemented yet...!!");
 
-    void* kernel_stack_address = kmalloc(KERNEL_STACK_SIZE);
+    void* KSA__kernel_stackkk__addressss = kmalloc(KERNEL_STACK_SIZE);
 
-    if (kernel_stack_address == NULL)
+    if (KSA__kernel_stackkk__addressss == NULL)
         panic("Cannot allocate kernel stack");
 
     // The first page is the guard page
-    uint32 guard_page_va = (uint32)kernel_stack_address;
+    uint32 gpv_guard_page_vaaa = (uint32)KSA__kernel_stackkk__addressss;
 
-    pt_set_page_permissions(ptr_page_directory, guard_page_va, 0,PERM_PRESENT);
+    pt_set_page_permissions(ptr_page_directory, gpv_guard_page_vaaa, 0,PERM_PRESENT);
 
-    return kernel_stack_address;
+    return KSA__kernel_stackkk__addressss;
 
 #endif
 
