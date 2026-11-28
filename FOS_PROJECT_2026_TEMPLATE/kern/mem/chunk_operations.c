@@ -169,6 +169,7 @@ void allocate_user_mem(struct Env* e, uint32 virtual_address, uint32 size)
 	//Your code is here
 	//Comment the following line
 	panic("allocate_user_mem() is not implemented yet...!!");
+
 }
 
 //=====================================
