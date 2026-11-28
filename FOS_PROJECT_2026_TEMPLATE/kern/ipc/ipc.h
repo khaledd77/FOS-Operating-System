@@ -15,7 +15,7 @@
 #include <inc/error.h>
 #include <inc/dynamic_allocator.h>
 #include <kern/cpu/cpu.h>
-
+#include <kern/proc/user_environment.h>
 /******************************************************************************/
 //TODO: [PROJECT'26.IM#4] IPC#1 - [0] GIVEN DATA
 //TODO: [PROJECT'26.IM#5] IPC#2 - [0] GIVEN DATA

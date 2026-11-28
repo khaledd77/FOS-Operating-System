@@ -88,6 +88,10 @@ int ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
 	//Your code is here
 	//Comment the following line
 	//panic("ipc_broadcast() is not implemented yet...!!");
+
+	//UINT_MAX "for all"
+	// do not be bigger that the message length
+	// the current env must be the sender
 	if (msg == NULL || msg->receiverID != UINT_MAX || msg->length > MSG_MAX_SIZE || msg->senderID != myEnv->env_id){
 		return E_MB_OPER_FAILED;
 	}
