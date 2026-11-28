@@ -12,7 +12,10 @@
 #include <inc/stdio.h>
 #include <kern/conc/channel.h>
 #include <kern/conc/kspinlock.h>
-
+#include <inc/error.h>
+#include <inc/dynamic_allocator.h>
+#include <kern/cpu/cpu.h>
+#include <kern/proc/user_environment.h>
 /******************************************************************************/
 //TODO: [PROJECT'26.IM#4] IPC#1 - [0] GIVEN DATA
 //TODO: [PROJECT'26.IM#5] IPC#2 - [0] GIVEN DATA
@@ -38,7 +41,7 @@ struct MailBoxList mailbox_list;
 
 struct MailboxHandle* allocate_mailbox_handle(struct Env* e);
 void free_mailbox_handle(struct Env* e, struct MailboxHandle* mailboxHandle);
-
+void ipc_init();
 /*Kernel IPC Functions*/
 int ipc_create_env_mailbox(struct Env *e, uint32 size);
 int ipc_delete_env_mailbox(struct Env *e);
