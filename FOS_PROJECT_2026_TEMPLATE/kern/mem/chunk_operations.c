@@ -147,7 +147,7 @@ void* sys_sbrk(int numOfPages)
 	 * NOTES:
 	 * 	1) As in real OS, allocate pages lazily. While sbrk moves the segment break, pages are not allocated
 	 * 		until the user program actually tries to access data in its heap (i.e. will be allocated via the fault handler).
-	 * 	2) Allocating additional pages for a process’ heap will fail if, for example, the free frames are exhausted
+	 * 	2) Allocating additional pages for a processâ€™ heap will fail if, for example, the free frames are exhausted
 	 * 		or the break exceed the limit of the dynamic allocator. If sys_sbrk fails, the net effect should
 	 * 		be that sys_sbrk returns (void*) -1 and that the segment break and the process heap are unaffected.
 	 * 		You might have to undo any operations you have done so far in this case.
@@ -168,7 +168,19 @@ void allocate_user_mem(struct Env* e, uint32 virtual_address, uint32 size)
 	//TODO: [PROJECT'26.IM#2] USER HEAP - [4] allocate_user_mem
 	//Your code is here
 	//Comment the following line
-	panic("allocate_user_mem() is not implemented yet...!!");
+	//panic("allocate_user_mem() is not implemented yet...!!");
+
+uint32   bedaya  =  ROUNDDOWN (  virtual_address  , PAGE_SIZE ) ;
+      uint32 nehaya   =  ROUNDUP  ( virtual_address + size  ,  PAGE_SIZE  );
+	for  (  uint32  delwa2ty  =  bedaya ;  delwa2ty  < nehaya  ; delwa2ty   += PAGE_SIZE   )
+	{
+		   uint32 *gadwel_ptr   = NULL;
+
+	if ( get_page_table ( e  -> env_page_directory , delwa2ty  , &gadwel_ptr ) == TABLE_NOT_EXIST  )
+			  create_page_table  ( e  -> env_page_directory  , delwa2ty  );
+
+		pt_set_page_permissions  (  e-> env_page_directory , delwa2ty  , PERM_UHPAGE  , 0 )  ;
+	}
 }
 
 //=====================================
@@ -179,7 +191,22 @@ void free_user_mem(struct Env* e, uint32 virtual_address, uint32 size)
 	//TODO: [PROJECT'26.IM#2] USER HEAP - [6] free_user_mem
 	//Your code is here
 	//Comment the following line
-	panic("free_user_mem() is not implemented yet...!!");
+	//panic("free_user_mem() is not implemented yet...!!");
+	uint32    bedaya   = ROUNDDOWN ( virtual_address   , PAGE_SIZE ) ;
+uint32   nehaya   = ROUNDUP  (  virtual_address + size  , PAGE_SIZE ) ;
+	for (  uint32  delwa2ty =  bedaya  ; delwa2ty  < nehaya ;  delwa2ty +=  PAGE_SIZE )
+ {
+		  uint32  *gadwel_ptr  =  NULL  ;
+		      get_page_table (  e ->  env_page_directory  , delwa2ty , &gadwel_ptr ) ;
+		if (gadwel_ptr != NULL)
+		{
+			//uint32 pte = gadwel_ptr[PTX(delwa2ty)];
+			if (  ( gadwel_ptr[ PTX ( delwa2ty ) ] &   PERM_PRESENT  )
+		|| ( gadwel_ptr  [ PTX ( delwa2ty  ) ] & ~0xFFF) ) env_page_ws_invalidate ( e , delwa2ty) ;
+			 pt_set_page_permissions ( e ->  env_page_directory , delwa2ty , 0  , PERM_UHPAGE  );
+		}
+		   pf_remove_env_page ( e , delwa2ty  ) ;
+	}
 }
 
 //=====================================

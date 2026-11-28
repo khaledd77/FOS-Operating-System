@@ -1,5 +1,18 @@
 #include <inc/lib.h>
+#define UH_UNUSED     0
+#define UH_FREE       1
+#define UH_ALLOCATED  2
+#define UH_BUDDY      3
 
+struct upage
+{
+	uint32 pages;
+	uint32 state;
+	int32  next;
+};
+
+static struct upage uspace[NUM_OF_UHEAP_PAGES];
+static int32 uHead = -1;
 /************************************************************************************/
 //==================================================================================//
 //============================== GIVEN FUNCTIONS ===================================//
@@ -34,7 +47,13 @@ void* create_buddy_space()
 	//TODO: [PROJECT'26.IM#2] USER HEAP - [1] create_buddy_space
 	//Your code is here
 	//Comment the following line
-	panic("create_buddy_space() is not implemented yet...!!");
+	//panic("create_buddy_space() is not implemented yet...!!");
+void  *aenwan     =    malloc(   PAGE_SIZE);
+if ( aenwan   == NULL  )   return   NULL;
+
+  uint32   makan  = (  ( uint32)  aenwan  -  USER_HEAP_START      ) /     PAGE_SIZE  ;
+	               uspace  [  makan ]. state =     UH_BUDDY;
+	   return   aenwan;
 }
 //=================================
 // [2] DELETE EXISTING BUDDY SPACE:
@@ -44,7 +63,16 @@ void  delete_buddy_space(void *va)
 	//TODO: [PROJECT'26.IM#2] USER HEAP - [2] delete_buddy_space
 	//Your code is here
 	//Comment the following line
-	panic("delete_buddy_space() is not implemented yet...!!");
+	//panic("delete_buddy_space() is not implemented yet...!!");
+	uint32   aenwan =      ROUNDDOWN(    (uint32 )   va ,   PAGE_SIZE)   ;
+	        if ( aenwan <  USER_HEAP_START      ||        aenwan    >=     uheapPageAllocBreak)
+                 		panic("invalid address");
+
+uint32  makan = (     aenwan -    USER_HEAP_START  ) /     PAGE_SIZE    ;
+	 if ( uspace[makan].state   !=              UH_BUDDY        )
+	                    	panic("not a buddy page");
+	         uspace  [makan] .state   =       UH_ALLOCATED;
+	free(  (void*)     aenwan           ) ;
 }
 
 /**************************************************/
@@ -64,7 +92,72 @@ void* malloc(uint32 size)
 	//TODO: [PROJECT'26.IM#2] USER HEAP - [3] malloc
 	//Your code is here
 	//Comment the following line
-	panic("malloc() is not implemented yet...!!");
+	//panic("malloc() is not implemented yet...!!");
+	if (   size  <= DYN_ALLOC_MAX_BLOCK_SIZE             )	return     alloc_block (  size );
+
+	if   (  size   >   USER_HEAP_MAX - USER_HEAP_START   )    return  NULL ;
+	uint32    arkab_eldababa_arkab_elhosona =       ROUNDUP(  size     , PAGE_SIZE    ) /   PAGE_SIZE  ;
+
+   int32       nano =       uHead,    adeem_awy_awy_awy    =   -1;
+	                 int32   the_chosenf_one   =      -1    , aghla_elghawaly     =     -1;
+uint32      sadeek_elbarnameg        =  0;
+while          (        nano   !=   -1    ){
+	uint32                men_gheir_kalam   =      uspace[nano].     pages;
+	          	if (       men_gheir_kalam    >=      arkab_eldababa_arkab_elhosona        )
+	{
+					 if  (   men_gheir_kalam   ==     arkab_eldababa_arkab_elhosona  ) {
+						 the_chosenf_one   =  nano   ;  aghla_elghawaly      =  adeem_awy_awy_awy ;
+						                       break  ;
+				  }
+			 if (      the_chosenf_one   ==   -1    ||     men_gheir_kalam   >   sadeek_elbarnameg         )
+			{        the_chosenf_one     =    nano;
+		              	aghla_elghawaly         =   adeem_awy_awy_awy ;
+		              	           sadeek_elbarnameg   =    men_gheir_kalam ;      }
+		  }
+		                   adeem_awy_awy_awy   =  nano;
+	                            	nano  =   uspace[nano].next;
+	                         }
+
+	uint32           khaleeky;
+    	if (     the_chosenf_one !=      -1)
+	    {
+				khaleeky  =   the_chosenf_one;
+
+
+				uint32   mayet3aleek    =   uspace[the_chosenf_one].pages;
+			 int32    HasesBeik   =    uspace[the_chosenf_one].next;
+
+					if (mayet3aleek   >        arkab_eldababa_arkab_elhosona  )
+					{
+						   uint32     yom_eletnen     = khaleeky +      arkab_eldababa_arkab_elhosona;
+						 uspace[ yom_eletnen]. pages  =   mayet3aleek   -   arkab_eldababa_arkab_elhosona    ;
+						              uspace  [yom_eletnen ].state =       UH_FREE;
+					           	uspace[ yom_eletnen   ].next  = HasesBeik         ;
+						         if (  aghla_elghawaly   ==   -1) uHead   =   yom_eletnen;
+						else   uspace   [   aghla_elghawaly] .next   =  yom_eletnen;
+					}
+					          else
+					      {
+					        	  if  (aghla_elghawaly  ==  -1)  uHead  = HasesBeik  ;
+					          else   uspace  [aghla_elghawaly] .next   =    HasesBeik   ;
+					    }
+	               }
+	   else
+   {
+ 		         uint32  sebt_alby_lellyale =   (  USER_HEAP_MAX -  uheapPageAllocBreak  ) / PAGE_SIZE  ;
+		if (   arkab_eldababa_arkab_elhosona   >   sebt_alby_lellyale   ) return   NULL;
+
+		     khaleeky   =    (  uheapPageAllocBreak   -   USER_HEAP_START  ) /   PAGE_SIZE          ;
+		                uheapPageAllocBreak +=   arkab_eldababa_arkab_elhosona *     PAGE_SIZE   ;
+	           }
+
+	uspace   [ khaleeky ].  pages =   arkab_eldababa_arkab_elhosona;
+	     uspace[  khaleeky  ] .state =   UH_ALLOCATED   ;
+	  uspace[ khaleeky  ].next  =    -1  ;
+
+	   uint32    startVA   =   USER_HEAP_START  +   khaleeky   *  PAGE_SIZE  ;
+	 sys_allocate_user_mem  (   startVA,   arkab_eldababa_arkab_elhosona  * PAGE_SIZE      );
+	  return (  void*  ) startVA  ;
 }
 
 //=================================
@@ -75,7 +168,78 @@ void free(void* virtual_address)
 	//TODO: [PROJECT'26.IM#2] USER HEAP - [5] free
 	//Your code is here
 	//Comment the following line
-	panic("free() is not implemented yet...!!");
+	//panic("free() is not implemented yet...!!");
+uint32   walaHamogeh  = ( uint32   )  virtual_address;
+ if (  walaHamogeh  ==  0  ) return  ;
+	if (   walaHamogeh    <   USER_HEAP_START    ||    walaHamogeh   >=   USER_HEAP_MAX   )
+		   panic (" invalid address"  )  ;
+
+	uint32     kolo_3awz_yetsawar    = (   walaHamogeh  -  USER_HEAP_START  )  /  PAGE_SIZE;
+
+ 	 if (  uspace [  kolo_3awz_yetsawar  ]. state    ==    UH_BUDDY    ){
+		    free_block (  virtual_address  ) ;
+		       return;
+	   }
+
+ 	  if (     walaHamogeh  %  PAGE_SIZE != 0      ||
+ 			uspace [  kolo_3awz_yetsawar ]. state !=   UH_ALLOCATED ||
+			                     uspace  [kolo_3awz_yetsawar]. pages    ==   0   )
+		        panic (    "  invalid or already freed address "     );
+
+	      uint32   metdla3een =  uspace[ kolo_3awz_yetsawar  ].  pages;
+
+	   sys_free_user_mem(  walaHamogeh  ,   metdla3een  *   PAGE_SIZE  );
+
+    	int32   law_te3raf = -1 ,   walaaashwalakan =  uHead        ;
+	while (     walaaashwalakan  !=  -1       &&     walaaashwalakan  < ( int32 )  kolo_3awz_yetsawar     )
+	{  law_te3raf   =   walaaashwalakan ;  walaaashwalakan =   uspace[walaaashwalakan]. next   ; }
+
+	       uspace [  kolo_3awz_yetsawar  ].state   =   UH_FREE  ;
+
+	             uspace[  kolo_3awz_yetsawar  ].next    =   walaaashwalakan  ;
+
+
+	if   (   law_te3raf ==   -1  ) uHead   =   kolo_3awz_yetsawar  ;
+	      else  uspace[ law_te3raf  ].next =      kolo_3awz_yetsawar    ;
+
+ 	       if (     walaaashwalakan   !=   -1   &&
+ 	    		   kolo_3awz_yetsawar +   uspace[kolo_3awz_yetsawar].pages  ==   (uint32  ) walaaashwalakan  )
+	        {
+		           uspace  [ kolo_3awz_yetsawar  ].pages  +=   uspace [ walaaashwalakan  ] .pages;
+		               uspace  [ kolo_3awz_yetsawar  ].next   =   uspace [ walaaashwalakan ] .  next;
+		 uspace [  walaaashwalakan  ].pages  = 0      ;
+		          uspace [  walaaashwalakan ]. state   =  UH_UNUSED ;
+		   uspace  [  walaaashwalakan ] .next   =   -1     ;
+	                                           }
+   if (  law_te3raf  != -1  &&
+ 			(  uint32 )law_te3raf +  uspace[  law_te3raf   ].pages  ==   kolo_3awz_yetsawar      )
+	{
+		   uspace [ law_te3raf  ].pages +=   uspace [  kolo_3awz_yetsawar ]. pages ;
+		              uspace  [ law_te3raf ]. next   =   uspace[ kolo_3awz_yetsawar  ] .  next  ;
+		 uspace [ kolo_3awz_yetsawar ] . pages   =  0  ;
+		uspace    [  kolo_3awz_yetsawar ] .state =   UH_UNUSED ;
+		      uspace [  kolo_3awz_yetsawar ]. next   =  -1   ;
+	}
+
+ 	     int32   donyahelwa  =   uHead  ,  tt3mlKetab  =    -1 ;
+	 while  (   donyahelwa  !=  -1   &&   uspace[ donyahelwa  ].next !=   -1    )
+	     { tt3mlKetab  =   donyahelwa;       donyahelwa = uspace[  donyahelwa  ].next  ; }
+	       if (  donyahelwa !=   -1 )
+	      {
+		     uint32 breakDown  = (  uheapPageAllocBreak - USER_HEAP_START  )  / PAGE_SIZE;
+		if (  ( uint32 ) donyahelwa  + uspace [ donyahelwa]. pages   ==  breakDown  )
+		{
+			 uheapPageAllocBreak  = USER_HEAP_START  + ( uint32 )donyahelwa  * PAGE_SIZE ;
+			    if (  tt3mlKetab  ==  -1 ) uHead  =  -1 ;
+
+			else  uspace[ tt3mlKetab ]. next  =  -1 ;
+
+				  uspace [ donyahelwa ].pages  =  0  ;
+
+				uspace[ donyahelwa ]. state   =  UH_UNUSED  ;
+				 uspace [ donyahelwa] . next  =  -1 ;
+		}
+	}
 }
 
 //=================================
