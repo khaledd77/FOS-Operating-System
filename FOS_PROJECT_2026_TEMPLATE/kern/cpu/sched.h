@@ -18,7 +18,7 @@
 #define SCH_PRIRR 	3
 
 unsigned scheduler_method ;
-
+uint32 Kh17Ghareeb7lEd_threshold;
 ///Scheduler Queues
 //=================
 /******************************************************************************/
