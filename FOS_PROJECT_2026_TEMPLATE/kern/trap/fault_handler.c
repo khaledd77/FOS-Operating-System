@@ -354,15 +354,15 @@ int get_optimal_num_faults(struct WS_List *initWorkingSet, int maxWSSize,
 
 }
 
-static void move_active_tail_to_second(struct Env * env) {
+static void my_function_move_active_tail_to_second(struct Env * env) {
 
-	struct WorkingSetElement *last_elemnt = LIST_LAST(
+	struct WorkingSetElement *LST_ELEMNT = LIST_LAST(
 			&env->page_WS_active_list);
-	if (last_elemnt != NULL) {
-		LIST_REMOVE(&(env->page_WS_active_list), last_elemnt);
+	if (LST_ELEMNT != NULL) {
+		LIST_REMOVE(&(env->page_WS_active_list), LST_ELEMNT);
 		pt_set_page_permissions(env->env_page_directory,
-				last_elemnt->virtual_address, 0, PERM_PRESENT);
-		LIST_INSERT_HEAD(&(env->page_WS_second_list), last_elemnt);
+				LST_ELEMNT->virtual_address, 0, PERM_PRESENT);
+		LIST_INSERT_HEAD(&(env->page_WS_second_list), LST_ELEMNT);
 	}
 
 }
@@ -435,83 +435,83 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va) {
 			//TODO: [PROJECT'26.IM#1] FAULT HANDLER II - [2] LRU Placement
 			//Your code is here
 			//Comment the following line
-			uint32 va = ROUNDDOWN(fault_va, PAGE_SIZE);
-			struct WorkingSetElement* found_elemnt = NULL;
-			struct WorkingSetElement* ws;
+			uint32 Mark_va = ROUNDDOWN(fault_va, PAGE_SIZE);
+			struct WorkingSetElement* FOUND_ELEMNTTTTT = NULL;
+			struct WorkingSetElement* ws_ws_ws;
 
-			LIST_FOREACH(ws, &(faulted_env->page_WS_second_list),
+			LIST_FOREACH(ws_ws_ws, &(faulted_env->page_WS_second_list),
 					WorkingSetElement) {
 
-				if (ROUNDDOWN(ws->virtual_address,PAGE_SIZE) == va) {
+				if (ROUNDDOWN(ws_ws_ws->virtual_address,PAGE_SIZE) == Mark_va) {
 
-					found_elemnt = ws;
+					FOUND_ELEMNTTTTT = ws_ws_ws;
 					break;
 
 				}
 
 			}
 
-			unsigned int max_active = faulted_env->page_WS_max_size
+			unsigned int MAX_active_ = faulted_env->page_WS_max_size
 					- faulted_env->page_2nd_WS_size;
 
-			if (found_elemnt != NULL) {
+			if (FOUND_ELEMNTTTTT != NULL) {
 
-				LIST_REMOVE(&(faulted_env->page_WS_second_list), found_elemnt);
-				pt_set_page_permissions(faulted_env->env_page_directory, va,
+				LIST_REMOVE(&(faulted_env->page_WS_second_list), FOUND_ELEMNTTTTT);
+				pt_set_page_permissions(faulted_env->env_page_directory, Mark_va,
 				PERM_PRESENT, 0);
 
 				LIST_INSERT_HEAD(&(faulted_env->page_WS_active_list),
-						found_elemnt);
+						FOUND_ELEMNTTTTT);
 
-				if (max_active < LIST_SIZE(&(faulted_env->page_WS_active_list))) {
+				if (MAX_active_ < LIST_SIZE(&(faulted_env->page_WS_active_list))) {
 
-					move_active_tail_to_second(faulted_env);
+					my_function_move_active_tail_to_second(faulted_env);
 				}
 
 			} else {
 
-				va = ROUNDDOWN(fault_va, PAGE_SIZE);
-				struct FrameInfo *frame;
+				Mark_va = ROUNDDOWN(fault_va, PAGE_SIZE);
+				struct FrameInfo *MY_frame;
 
-				if (allocate_frame(&frame) == 0) {
-					if (map_frame(faulted_env->env_page_directory, frame, va,
+				if (allocate_frame(&MY_frame) == 0) {
+					if (map_frame(faulted_env->env_page_directory, MY_frame, Mark_va,
 					PERM_USER | PERM_WRITEABLE) == 0) {
 
 						if (pf_read_env_page(faulted_env,
-								(void*) va) == E_PAGE_NOT_EXIST_IN_PF) {
+								(void*) Mark_va) == E_PAGE_NOT_EXIST_IN_PF) {
 
-							if (va >= USTACKBOTTOM && va < USTACKTOP) {
+							if (Mark_va >= USTACKBOTTOM && Mark_va < USTACKTOP) {
 
-							} else if (va >= USER_HEAP_START
-									&& va < USER_HEAP_MAX) {
+							} else if (Mark_va >= USER_HEAP_START
+									&& Mark_va < USER_HEAP_MAX) {
 
 							} else {
 								unmap_frame(faulted_env->env_page_directory,
-										va);
+										Mark_va);
 								env_exit();
 
 							}
 
 							//pf_add_empty_env_page(faulted_env, fault_va, 1);
-							memset((void*) va, 0, PAGE_SIZE);
+							memset((void*) Mark_va, 0, PAGE_SIZE);
 
 						}
 
 						struct WorkingSetElement *new_working_set =
 								env_page_ws_list_create_element(faulted_env,
-										va);
+										Mark_va);
 						LIST_INSERT_HEAD(&(faulted_env->page_WS_active_list),
 								new_working_set);
 
-						if (max_active
+						if (MAX_active_
 								< LIST_SIZE(&(faulted_env->page_WS_active_list))) {
 
-							move_active_tail_to_second(faulted_env);
+							my_function_move_active_tail_to_second(faulted_env);
 						}
 
 					} else {
 
-						free_frame(frame);
+						free_frame(MY_frame);
 					}
 
 				}
@@ -527,57 +527,57 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va) {
 			//Your code is here
 			//Comment the following line
 
-			struct WorkingSetElement* vict = faulted_env->page_last_WS_element;
+			struct WorkingSetElement* vict_ws = faulted_env->page_last_WS_element;
 
 			uint32 page_permissions = pt_get_page_permissions(
-					faulted_env->env_page_directory, vict->virtual_address);
+					faulted_env->env_page_directory, vict_ws->virtual_address);
 			uint32 *ptr_page_table;
 
-			struct FrameInfo * frame;
+			struct FrameInfo * MY_FRAME;
 			if (page_permissions & PERM_MODIFIED) {
 
-				pf_update_env_page(faulted_env, vict->virtual_address,
+				pf_update_env_page(faulted_env, vict_ws->virtual_address,
 						get_frame_info(faulted_env->env_page_directory,
-								vict->virtual_address, &ptr_page_table));
+								vict_ws->virtual_address, &ptr_page_table));
 
 			}
-			unmap_frame(faulted_env->env_page_directory, vict->virtual_address);
+			unmap_frame(faulted_env->env_page_directory, vict_ws->virtual_address);
 
-			uint32 va = ROUNDDOWN(fault_va, PAGE_SIZE);
+			uint32 mark_va = ROUNDDOWN(fault_va, PAGE_SIZE);
 
-			if (allocate_frame(&frame) == 0) {
+			if (allocate_frame(&MY_FRAME) == 0) {
 
-				if (map_frame(faulted_env->env_page_directory, frame, va,
+				if (map_frame(faulted_env->env_page_directory, MY_FRAME, mark_va,
 				PERM_USER | PERM_WRITEABLE) == 0) {
 
 					if (pf_read_env_page(faulted_env,
-							(void*) va) == E_PAGE_NOT_EXIST_IN_PF) {
+							(void*) mark_va) == E_PAGE_NOT_EXIST_IN_PF) {
 
-						if (va >= USTACKBOTTOM && va < USTACKTOP) {
-						} else if (va >= USER_HEAP_START && va < USER_HEAP_MAX) {
+						if (mark_va >= USTACKBOTTOM && mark_va < USTACKTOP) {
+						} else if (mark_va >= USER_HEAP_START && mark_va < USER_HEAP_MAX) {
 						} else {
-							unmap_frame(faulted_env->env_page_directory, va);
+							unmap_frame(faulted_env->env_page_directory, mark_va);
 							env_exit();
 						}
 
 						//pf_add_empty_env_page(faulted_env, fault_va, 1);
-						memset((void*) va, 0, PAGE_SIZE);
+						memset((void*) mark_va, 0, PAGE_SIZE);
 
 					}
 
-					struct WorkingSetElement *new_working_sett =
-							env_page_ws_list_create_element(faulted_env, va);
+					struct WorkingSetElement *newww_workinggg_setttt =
+							env_page_ws_list_create_element(faulted_env, mark_va);
 
-					struct WorkingSetElement* add_next = LIST_NEXT((vict));
+					struct WorkingSetElement* next_add = LIST_NEXT((vict_ws));
 
 					LIST_INSERT_BEFORE(&(faulted_env->page_WS_active_list),
-							vict, new_working_sett);
-					LIST_REMOVE(&(faulted_env->page_WS_active_list), vict);
-					kfree(vict);
+							vict_ws, newww_workinggg_setttt);
+					LIST_REMOVE(&(faulted_env->page_WS_active_list), vict_ws);
+					kfree(vict_ws);
 
-					if (add_next != NULL) {
+					if (next_add != NULL) {
 
-						faulted_env->page_last_WS_element = add_next;
+						faulted_env->page_last_WS_element = next_add;
 					} else {
 
 						faulted_env->page_last_WS_element = LIST_FIRST(
@@ -586,7 +586,7 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va) {
 
 				} else {
 
-					free_frame(frame);
+					free_frame(MY_FRAME);
 
 				}
 
@@ -598,96 +598,96 @@ void page_fault_handler(struct Env * faulted_env, uint32 fault_va) {
 			//Your code is here
 			//Comment the following line
 
-			uint32 va = ROUNDDOWN(fault_va, PAGE_SIZE);
-			unsigned int max_active = faulted_env->page_WS_max_size
+			uint32 mark_va = ROUNDDOWN(fault_va, PAGE_SIZE);
+			unsigned int maxxx_activeee = faulted_env->page_WS_max_size
 					- faulted_env->page_2nd_WS_size;
 
-			struct WorkingSetElement* found_elemnt = NULL;
+			struct WorkingSetElement* founddd_elemntt = NULL;
 			struct WorkingSetElement* ws;
 
 			LIST_FOREACH(ws, &(faulted_env->page_WS_second_list),
 					WorkingSetElement) {
 
-				if (ROUNDDOWN(ws->virtual_address,PAGE_SIZE) == va) {
+				if (ROUNDDOWN(ws->virtual_address,PAGE_SIZE) == mark_va) {
 
-					found_elemnt = ws;
+					founddd_elemntt = ws;
 					break;
 				}
 
 			}
 
-			if (found_elemnt != NULL) {
+			if (founddd_elemntt != NULL) {
 
-				LIST_REMOVE(&(faulted_env->page_WS_second_list), found_elemnt);
-				pt_set_page_permissions(faulted_env->env_page_directory, va,
+				LIST_REMOVE(&(faulted_env->page_WS_second_list), founddd_elemntt);
+				pt_set_page_permissions(faulted_env->env_page_directory, mark_va,
 				PERM_PRESENT, 0);
 
 				LIST_INSERT_HEAD(&(faulted_env->page_WS_active_list),
-						found_elemnt);
+						founddd_elemntt);
 
-				if (max_active < LIST_SIZE(&(faulted_env->page_WS_active_list))) {
+				if (maxxx_activeee < LIST_SIZE(&(faulted_env->page_WS_active_list))) {
 
-					move_active_tail_to_second(faulted_env);
+					my_function_move_active_tail_to_second(faulted_env);
 				}
 
 			} else {
 
-				struct WorkingSetElement*victim = LIST_LAST(
+				struct WorkingSetElement*victim_wse = LIST_LAST(
 						&faulted_env->page_WS_second_list);
 				uint32 page_permissions = pt_get_page_permissions(
 						faulted_env->env_page_directory,
-						victim->virtual_address);
+						victim_wse->virtual_address);
 				uint32 * ptr_page_table;
 				if (page_permissions & PERM_MODIFIED) {
 
-					pf_update_env_page(faulted_env, victim->virtual_address,
+					pf_update_env_page(faulted_env, victim_wse->virtual_address,
 							get_frame_info(faulted_env->env_page_directory,
-									victim->virtual_address, &ptr_page_table));
+									victim_wse->virtual_address, &ptr_page_table));
 
 				}
 
 				unmap_frame(faulted_env->env_page_directory,
-						victim->virtual_address);
+						victim_wse->virtual_address);
 
-				LIST_REMOVE(&(faulted_env->page_WS_second_list), victim);
-				kfree(victim);
-				move_active_tail_to_second(faulted_env);
+				LIST_REMOVE(&(faulted_env->page_WS_second_list), victim_wse);
+				kfree(victim_wse);
+				my_function_move_active_tail_to_second(faulted_env);
 
-				struct FrameInfo *frame;
+				struct FrameInfo *myframe;
 
-				if (allocate_frame(&frame) == 0) {
-					if (map_frame(faulted_env->env_page_directory, frame, va,
+				if (allocate_frame(&myframe) == 0) {
+					if (map_frame(faulted_env->env_page_directory, myframe, mark_va,
 					PERM_USER | PERM_WRITEABLE) == 0) {
 
 						if (pf_read_env_page(faulted_env,
-								(void*) va) == E_PAGE_NOT_EXIST_IN_PF) {
+								(void*) mark_va) == E_PAGE_NOT_EXIST_IN_PF) {
 
-							if (va >= USTACKBOTTOM && va < USTACKTOP) {
+							if (mark_va >= USTACKBOTTOM && mark_va < USTACKTOP) {
 
-							} else if (va >= USER_HEAP_START
-									&& va < USER_HEAP_MAX) {
+							} else if (mark_va >= USER_HEAP_START
+									&& mark_va < USER_HEAP_MAX) {
 
 							} else {
 								unmap_frame(faulted_env->env_page_directory,
-										va);
+										mark_va);
 								env_exit();
 
 							}
 
 							//pf_add_empty_env_page(faulted_env, fault_va, 1);
-							memset((void*) va, 0, PAGE_SIZE);
+							memset((void*) mark_va, 0, PAGE_SIZE);
 
 						}
 
-						struct WorkingSetElement *new_working_set =
+						struct WorkingSetElement *neww_workingg_sett =
 								env_page_ws_list_create_element(faulted_env,
-										va);
+										mark_va);
 						LIST_INSERT_HEAD(&(faulted_env->page_WS_active_list),
-								new_working_set);
+								neww_workingg_sett);
 
 					} else {
 
-						free_frame(frame);
+						free_frame(myframe);
 
 					}
 
