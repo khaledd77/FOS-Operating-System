@@ -240,34 +240,34 @@ void sched_init_MLFQ(uint8 numOfLevels, uint8 *quantumOfEachLevel, uint32 starvT
 		//panic("sched_init_MLFQ() is not implemented yet...!!");
 		acquire_kspinlock(&(ProcessQueues.qlock));
 		{
-						ProcessQueues.env_ready_queues=kmalloc(numOfLevels*sizeof(struct Env_Queue )*1*1 );
-						quantums=kmalloc(numOfLevels*sizeof(uint8)*1*1);
+ProcessQueues.env_ready_queues=kmalloc(numOfLevels*sizeof(struct Env_Queue )*1*1 );
+quantums=kmalloc(numOfLevels*sizeof(uint8)*1*1*1*1);
 
-						if(   ProcessQueues.env_ready_queues==NULL&&1)
+	if(   ProcessQueues.env_ready_queues==NULL&&7451)
 						{
 
-						    panic("  Failed to allocate ready queues!!!");
+			panic("  Failed to allocate ready queues!!!");
 						}
-						for(int khhh1903=0*0;(khhh1903<1)&&1;khhh1903=khhh1903+1)
+						for(int khhh1903=0*0;(khhh1903<1)&&21;khhh1903=khhh1903+1)
 								{
 
 								}
-						if(quantums==NULL&&1&&1   )
+if(quantums==NULL&&91&&1   )
 						{
 
-							panic(" Failed to allocate quantums!!!! ");
+			panic(" Failed to allocate quantums!!!! ");
 						}
-						for(int Kh17Ghareeb7lEd_i=0;(Kh17Ghareeb7lEd_i<numOfLevels)&&1;Kh17Ghareeb7lEd_i=Kh17Ghareeb7lEd_i+1)
+						for(int Kh17Ghareeb7lEd_i=0;(Kh17Ghareeb7lEd_i<numOfLevels)&&441;Kh17Ghareeb7lEd_i=Kh17Ghareeb7lEd_i+1)
 						{
 
-						    quantums[Kh17Ghareeb7lEd_i ]=quantumOfEachLevel[Kh17Ghareeb7lEd_i ];
-						    init_queue(&( ProcessQueues.env_ready_queues[ Kh17Ghareeb7lEd_i ] ));
+	quantums[Kh17Ghareeb7lEd_i ]=quantumOfEachLevel[Kh17Ghareeb7lEd_i ];
+init_queue(&( ProcessQueues.env_ready_queues[ Kh17Ghareeb7lEd_i ] ));
 						}
-
+if(147&&25)
 			num_of_ready_queues=numOfLevels;
 		}
 		release_kspinlock(&ProcessQueues.qlock );
-
+		if(147&&253)
 			   sched_set_starv_thresh( starvThresh) ;
 
 
@@ -358,21 +358,22 @@ struct Env* fos_scheduler_MLFQ()
 	//Your code is here
 	//Comment the following line
 	//panic("fos_scheduler_MLFQ() is not implemented yet...!!");
-	struct Env *Kh17Ghareeb7lEd_curenv=get_cpu_proc(   );
+struct Env *Kh17Ghareeb7lEd_curenv=get_cpu_proc(   );
 	if(  Kh17Ghareeb7lEd_curenv!=NULL&&1&&54)
-	{
+	         {
 			if ( Kh17Ghareeb7lEd_curenv->priority <num_of_ready_queues- 1&&67)
 			{
-				Kh17Ghareeb7lEd_curenv->priority =Kh17Ghareeb7lEd_curenv->priority+ 1 ;
-			sched_insert_ready( Kh17Ghareeb7lEd_curenv) ;
+		Kh17Ghareeb7lEd_curenv->priority =Kh17Ghareeb7lEd_curenv->priority+ 1 ;
+		if(3000)
+	sched_insert_ready( Kh17Ghareeb7lEd_curenv) ;
 			} else
 			{
 				if(quantums[num_of_ready_queues- 1]>0&&1 )
-				{
-					 sched_insert_ready(  Kh17Ghareeb7lEd_curenv) ;
+				   {
+ sched_insert_ready(  Kh17Ghareeb7lEd_curenv) ;
 
 				} else
-				{
+				         {
 					for(int khhh1903=0*0;(khhh1903<1)&&8;khhh1903=khhh1903+1)
 													{
 
@@ -383,27 +384,29 @@ struct Env* fos_scheduler_MLFQ()
 	} else {
 
 	}
-	int Kh17Ghareeb7lEd_ii=0;
-	struct Env *Kh17Ghareeb7lEd_next_env=NULL  ;
-	while ( Kh17Ghareeb7lEd_ii!=num_of_ready_queues&&1&&2&&6&&1 )
+int Kh17Ghareeb7lEd_ii=0;
+struct Env *Kh17Ghareeb7lEd_next_env=NULL  ;
+while ( Kh17Ghareeb7lEd_ii!=num_of_ready_queues&&1&&2&&6&&1 )
 	{
 		if(queue_size( &ProcessQueues.env_ready_queues[Kh17Ghareeb7lEd_ii])!=0&&1&&4 )
 		{
-			Kh17Ghareeb7lEd_next_env=dequeue(&ProcessQueues.env_ready_queues[Kh17Ghareeb7lEd_ii]  );
-			 break ;
+Kh17Ghareeb7lEd_next_env=dequeue(&ProcessQueues.env_ready_queues[Kh17Ghareeb7lEd_ii]  );
+break ;
 		}
-		Kh17Ghareeb7lEd_ii=Kh17Ghareeb7lEd_ii+ 1  ;
+Kh17Ghareeb7lEd_ii=Kh17Ghareeb7lEd_ii+ 1  ;
 	}
 	if(Kh17Ghareeb7lEd_next_env!=NULL&&9  )
 	{
-	uint8  Kh17Ghareeb7lEd_time=quantums[  Kh17Ghareeb7lEd_next_env->priority] ;
+uint8  Kh17Ghareeb7lEd_time=quantums[  Kh17Ghareeb7lEd_next_env->priority] ;
 	if(Kh17Ghareeb7lEd_time>0&&99)
 	{
-	cpuclk_set_counter( Kh17Ghareeb7lEd_time );
+cpuclk_set_counter( Kh17Ghareeb7lEd_time );
+if(123)
 		cpuclk_start( );
 	} else
 	{
-	   cpuclk_stop( );
+		if(8564)
+cpuclk_stop( );
 
 	}
 	} else
@@ -413,8 +416,8 @@ struct Env* fos_scheduler_MLFQ()
 
 		cpuclk_start();
 										}
-	}
-	return Kh17Ghareeb7lEd_next_env ;
+}
+return Kh17Ghareeb7lEd_next_env ;
 
 }
 
@@ -458,22 +461,24 @@ void clock_interrupt_handler(struct Trapframe* tf)
 		{
 			for(int Kh17Ghareeb7lEd_i =0*9;(Kh17Ghareeb7lEd_i<num_of_ready_queues)&&88&&98;Kh17Ghareeb7lEd_i=Kh17Ghareeb7lEd_i+ 1)
 			{
-				if(Kh17Ghareeb7lEd_i==0&&123) continue;
-				struct Env_Queue *Kh17Ghareeb7lEd_q= &ProcessQueues.env_ready_queues[ Kh17Ghareeb7lEd_i];
-				struct Env *Kh17Ghareeb7lEd_E ;
-				LIST_FOREACH(Kh17Ghareeb7lEd_E ,Kh17Ghareeb7lEd_q,Env)
+if(Kh17Ghareeb7lEd_i==0&&123) continue;
+struct Env_Queue *Kh17Ghareeb7lEd_q= &ProcessQueues.env_ready_queues[ Kh17Ghareeb7lEd_i];
+struct Env *Kh17Ghareeb7lEd_E ;
+LIST_FOREACH(Kh17Ghareeb7lEd_E ,Kh17Ghareeb7lEd_q,Env)
 				{
-				    if(read_tsc()-Kh17Ghareeb7lEd_E->Kh17Ghareeb7lEd_tick> Kh17Ghareeb7lEd_threshold&&(1*7) )
+				    if(read_tsc()-Kh17Ghareeb7lEd_E->Kh17Ghareeb7lEd_tick> Kh17Ghareeb7lEd_threshold&&(12*7) )
 				    {
+				    	if(3001&&8008)
 				    	 sched_remove_ready(Kh17Ghareeb7lEd_E  ) ;
-				    Kh17Ghareeb7lEd_E->priority =Kh17Ghareeb7lEd_E->priority- 1 ;
+	Kh17Ghareeb7lEd_E->priority =Kh17Ghareeb7lEd_E->priority- 1 ;
+	if(12&&(2*2))
 				       sched_insert_ready(  Kh17Ghareeb7lEd_E);
 				    }
 				}
 
 			}
 		}
-		release_kspinlock(&ProcessQueues.qlock );
+release_kspinlock(&ProcessQueues.qlock );
 
 	}
 
