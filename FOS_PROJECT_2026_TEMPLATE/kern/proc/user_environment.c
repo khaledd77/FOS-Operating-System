@@ -480,7 +480,42 @@ void env_free(struct Env *e)
 	{
 		//Your code is here
 		//Comment the following line
-		panic("env_free() is not implemented yet...!!");
+		//panic("env_free() is not implemented yet...!!");
+		ipc_delete_env_mailbox(e);
+
+				struct WorkingSetElement* ws_list;
+				while( (ws_list = LIST_FIRST(&(e->page_WS_active_list)))!=NULL) {
+
+					unmap_frame(e->env_page_directory, ws_list->virtual_address);
+					LIST_REMOVE(&(e->page_WS_active_list), ws_list);
+					kfree(ws_list);
+
+				}
+
+				while((ws_list = LIST_FIRST(&(e->page_WS_second_list)))!=NULL){
+
+						unmap_frame(e->env_page_directory, ws_list->virtual_address);
+						LIST_REMOVE(&(e->page_WS_second_list), ws_list);
+						kfree(ws_list);
+
+					}
+
+				e->page_last_WS_element = NULL;
+
+				for (uint32 i = 0 ; i < PDX(USER_TOP) ; i++)
+				{
+					if (e->env_page_directory[i]!=0){
+
+						uint32* ptr = (uint32*)kheap_virtual_address(EXTRACT_ADDRESS(e->env_page_directory[i]));
+						if(ptr!=NULL){
+						kfree(ptr);
+						}
+						e->env_page_directory[i] = 0;
+
+					}
+				}
+
+				kfree(e->env_page_directory);
 	}
 
 	// [*] remove the array of prepaged VAs
