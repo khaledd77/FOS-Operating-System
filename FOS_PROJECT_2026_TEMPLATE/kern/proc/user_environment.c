@@ -951,26 +951,25 @@ uint32 __cur_k_stk = KERNEL_HEAP_START;
 void* create_user_kern_stack(uint32* ptr_user_page_directory)
 {
 
-    #if USE_KHEAP
+#if USE_KHEAP
     //TODO: [PROJECT'26.GM#3] FAULT HANDLER I - [10] create_user_kern_stack
     //Your code is here
     //Comment the following line
     //panic("create_user_kern_stack() is not implemented yet...!!");
 
-    void* KSA__kernel_stackkk__addressss = kmalloc(KERNEL_STACK_SIZE);
+    void* KSk112sad=kmalloc(KERNEL_STACK_SIZE);
 
-    if (KSA__kernel_stackkk__addressss == NULL)
+    if (KSk112sad==NULL)
         panic("Cannot allocate kernel stack");
 
     // The first page is the guard page
-    uint32 gpv_guard_page_vaaa = (uint32)KSA__kernel_stackkk__addressss;
+    uint32 gp145v3 = (uint32)KSk112sad;
 
-    pt_set_page_permissions(ptr_page_directory, gpv_guard_page_vaaa, 0,PERM_PRESENT);
+    pt_set_page_permissions(ptr_page_directory, gp145v3, 0,PERM_PRESENT);
 
-    return KSA__kernel_stackkk__addressss;
+    return KSk112sad;
 
 #endif
-
 }
 //===========================================================
 // 6) DELETE USER KERNEL STACK (One Per Process):
