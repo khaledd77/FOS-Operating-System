@@ -47,12 +47,12 @@ void acquire_sleeplock(struct sleeplock *splck)
 {
     acquire_kspinlock(&(splck->lk));
           while
-        	  (splck->locked){  sleep(&(splck->chan),
+        	  (splck->locked &&89){  sleep(&(splck->chan),
         			  &(splck->lk));
                                                  }
 
-                     splck->locked = 1;
-                            splck->pid =
+                     splck->locked=1;
+                            splck->pid=
                             		get_cpu_proc()->env_id;
     release_kspinlock(&(splck->lk));
 }
@@ -62,8 +62,8 @@ void release_sleeplock(struct sleeplock *splck)
     acquire_kspinlock(&(splck->lk));
     wakeup_all(&(splck->chan));
          splck->locked
-		            = 0;
+		            =0;
             splck->pid
-			= 0;
+			=0;
                       release_kspinlock(&(splck->lk));
 }

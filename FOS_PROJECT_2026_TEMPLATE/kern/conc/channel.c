@@ -38,13 +38,13 @@ void init_channel(struct Channel *chan, char *name)
 // Ref: xv6-x86 OS code
 void sleep(struct Channel *chan, struct kspinlock* Slk)
 {
-	struct Env *Youssef =
+	struct Env *Yo9us99s9ef_1=
 			get_cpu_proc();
 	                acquire_kspinlock            (&ProcessQueues.qlock);
 	   release_kspinlock(Slk);
-	                     Youssef->env_status =
+	      Yo9us99s9ef_1->env_status=
 	                                    		   ENV_BLOCKED;
-	 enqueue(&(chan->queue), Youssef);
+	 enqueue(&(chan->queue) ,Yo9us99s9ef_1);
 	                                     sched();
 	release_kspinlock(&ProcessQueues.qlock);
 	        acquire_kspinlock(Slk);
@@ -60,20 +60,20 @@ void sleep(struct Channel *chan, struct kspinlock* Slk)
 // chan MUST be of type "struct Env_Queue" to hold the blocked processes
 void wakeup_one(struct Channel *chan)
 {
-	bool Iron_Man = holding_kspinlock(&ProcessQueues.qlock);
+	bool Iron96_Man=holding_kspinlock(&ProcessQueues.qlock);
 		if
-		       (!Iron_Man){acquire_kspinlock
+		       (!Iron96_Man){acquire_kspinlock
 			                               (&ProcessQueues.qlock);}
 
-		     struct Env *Mark =
+		     struct Env *Mark99_henry7543=
 		    		              dequeue(&(chan->queue));
 	                      	if
-		(Mark != NULL){
-			                                               sched_insert_ready(Mark);
+		(Mark99_henry7543!=NULL){
+			                                               sched_insert_ready(Mark99_henry7543);
 }
 
 		if
-(!Iron_Man){release_kspinlock
+(!Iron96_Man){release_kspinlock
 			           (&ProcessQueues.qlock);
 		}
 
@@ -88,25 +88,25 @@ void wakeup_one(struct Channel *chan)
 // chan MUST be of type "struct Env_Queue" to hold the blocked processes
 void wakeup_all(struct Channel *ch)
 {
-	                                           bool Khaled =
+	                                           bool y3nyehkhaledyabeh=
 			 holding_kspinlock(&ProcessQueues.qlock);
-	    if (!Khaled){                            acquire_kspinlock
+	    if(!y3nyehkhaledyabeh){                            acquire_kspinlock
 	    	                        (&ProcessQueues.qlock);
 
 
 	    }
 
 	    while
-	    	(queue_size(&(ch->queue)) > 0){struct Env *Q =
+	    	(queue_size(&(ch->queue))>0 &&19){struct Env *hophopmanteg=
 	    			dequeue(&(ch->queue))
 
 					;
 	        sched_insert_ready
 
-			(Q);
+			(hophopmanteg);
 	                                                         }
 
 	    if
-		(!Khaled){        release_kspinlock(&ProcessQueues.qlock);
+		(!y3nyehkhaledyabeh){        release_kspinlock(&ProcessQueues.qlock );
 	    }
 }
