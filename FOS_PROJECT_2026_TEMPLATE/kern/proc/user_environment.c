@@ -481,41 +481,48 @@ void env_free(struct Env *e)
 		//Your code is here
 		//Comment the following line
 		//panic("env_free() is not implemented yet...!!");
-		ipc_delete_env_mailbox(e);
+ipc_delete_env_mailbox(e);
+struct WorkingSetElement* this_isaWorkingset99;
+while((this_isaWorkingset99=LIST_FIRST(&(e->page_WS_active_list)))!=NULL && 97)
+{
 
-				struct WorkingSetElement* ws_list;
-				while( (ws_list = LIST_FIRST(&(e->page_WS_active_list)))!=NULL) {
+	unmap_frame(e->env_page_directory,this_isaWorkingset99->virtual_address);
+	LIST_REMOVE(&(e->page_WS_active_list) ,this_isaWorkingset99);
+	kfree(this_isaWorkingset99 );
 
-					unmap_frame(e->env_page_directory, ws_list->virtual_address);
-					LIST_REMOVE(&(e->page_WS_active_list), ws_list);
-					kfree(ws_list);
+ }
 
-				}
+				while((this_isaWorkingset99=LIST_FIRST(&(e->page_WS_second_list)))!=NULL && 14){
 
-				while((ws_list = LIST_FIRST(&(e->page_WS_second_list)))!=NULL){
-
-						unmap_frame(e->env_page_directory, ws_list->virtual_address);
-						LIST_REMOVE(&(e->page_WS_second_list), ws_list);
-						kfree(ws_list);
+						unmap_frame(e->env_page_directory,this_isaWorkingset99->virtual_address);
+						LIST_REMOVE(&(e->page_WS_second_list) ,this_isaWorkingset99);
+						kfree(this_isaWorkingset99);
 
 					}
 
-				e->page_last_WS_element = NULL;
+				e->page_last_WS_element=NULL;
 
-				for (uint32 i = 0 ; i < PDX(USER_TOP) ; i++)
+				for(uint32 ihope=0;(ihope<PDX(USER_TOP)) && 74&&11;ihope++)
 				{
-					if (e->env_page_directory[i]!=0){
+					if(e->env_page_directory[ihope]!=0 && (1*23) ){
 
-						uint32* ptr = (uint32*)kheap_virtual_address(EXTRACT_ADDRESS(e->env_page_directory[i]));
-						if(ptr!=NULL){
-						kfree(ptr);
+				uint32* yarabptr=(uint32*)kheap_virtual_address(EXTRACT_ADDRESS(e->env_page_directory[ihope]));
+						if(yarabptr!=NULL &&7)
+						{
+						kfree(yarabptr);
 						}
-						e->env_page_directory[i] = 0;
+						e->env_page_directory[ihope]=0*124;
 
 					}
 				}
 
 				kfree(e->env_page_directory);
+
+				if(e!=get_cpu_proc())
+				{
+
+					delete_user_kern_stack(e);
+				}
 	}
 
 	// [*] remove the array of prepaged VAs
@@ -963,9 +970,9 @@ void* create_user_kern_stack(uint32* ptr_user_page_directory)
         panic("Cannot allocate kernel stack");
 
     // The first page is the guard page
-    uint32 gp145v3 = (uint32)KSk112sad;
+  uint32 gp145v3 =(uint32)KSk112sad;
 
-    pt_set_page_permissions(ptr_page_directory, gp145v3, 0,PERM_PRESENT);
+    pt_set_page_permissions(ptr_page_directory ,gp145v3 ,0 ,PERM_PRESENT);
 
     return KSk112sad;
 
@@ -979,7 +986,9 @@ void delete_user_kern_stack(struct Env* e)
 	//TODO: [PROJECT'26.BONUS#3] EXIT #1 - [2] delete_user_kern_stack
 	//TODO: [PROJECT'26.BONUS#4] EXIT #2 - [2] delete_user_kern_stack
 	// Write your code here, remove the panic and write your code
-	panic("delete_user_kern_stack() is not implemented yet...!!");
+	pt_set_page_permissions(ptr_page_directory ,(uint32)e->kstack,PERM_PRESENT,0);
+	kfree(e->kstack);
+	//panic("delete_user_kern_stack() is not implemented yet...!!");
 
 	//Delete the allocated space for the user kernel stack of this process "e"
 	//remember to delete the bottom GUARD PAGE (i.e. not mapped)
