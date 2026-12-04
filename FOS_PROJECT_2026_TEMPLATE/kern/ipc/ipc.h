@@ -56,4 +56,5 @@ int sys_ipc_send(uint32 destMailboxHandle, struct Message *msg);
 int sys_ipc_receive(uint32 srcMailboxHandle, struct Message *msg);
 int sys_ipc_broadcast(uint32 destMailboxHandle, struct Message *msg);
 
+void del_ML_env_free(struct Env *e);
 #endif /* KERN_IPC_IPC_H_ */

@@ -482,6 +482,7 @@ void env_free(struct Env *e)
 		//Comment the following line
 		//panic("env_free() is not implemented yet...!!");
 ipc_delete_env_mailbox(e);
+del_ML_env_free(e);
 struct WorkingSetElement* this_isaWorkingset99;
 while((this_isaWorkingset99=LIST_FIRST(&(e->page_WS_active_list)))!=NULL && 97)
 {

@@ -871,3 +871,96 @@ int sys_ipc_broadcast(uint32 destMailboxHandle, struct Message *msg)
 	release_kspinlock(&mailbox_list_lock);
 	return ret;
 }
+
+//for env_free delete the owned mailboxes of ENV e
+void del_ML_env_free(struct Env *e){
+	acquire_kspinlock(&mailbox_list_lock);
+	acquire_kspinlock(&e->mailboxHandles.handleslock);
+	struct MailboxHandle* MLH = LIST_FIRST(&e->mailboxHandles.mailbox_handles_list);
+	while(MLH != NULL){
+		struct MailboxHandle* next_MLH =  LIST_NEXT(MLH);
+		if (MLH->connectionType != MB_OWNER){
+			MLH = next_MLH;
+			continue;
+		}
+		struct Mailbox* ML;
+		ML = (struct Mailbox *)MLH->mailboxVA;
+		acquire_kspinlock(&ML->lk);
+		struct Message* m;
+		while ((m = LIST_FIRST(&ML->messages)) != NULL){
+			LIST_REMOVE(&ML->messages, m);
+			kfree(m);
+			ML->msgsCnt -= 1;
+		}
+		for (int i = 0; i < MB_MAX_SENDERS; i++){
+			if (!ML->senders[i])
+				continue;
+			struct Env* env = NULL;
+			int retur = envid2env(ML->senders[i], &env, 0 );
+			if (retur < 0)
+				continue;
+			struct MailboxHandle* remove_MLH;
+			LIST_FOREACH(remove_MLH, &env->mailboxHandles.mailbox_handles_list, MailboxHandle){
+				if (remove_MLH->mailboxVA == (uint32)ML){
+					LIST_REMOVE(&env->mailboxHandles.mailbox_handles_list, remove_MLH);
+					free_mailbox_handle(env, remove_MLH);
+					break;
+				}
+			}
+
+		}
+		for (int i = 0; i < MB_MAX_RECEIVERS; i++){
+			if (!ML->receivers[i])
+				continue;
+			struct Env* env = NULL;
+			int retur = envid2env(ML->receivers[i], &env, 0 );
+			if (retur < 0)
+						continue;
+			struct MailboxHandle* remove_MLH;
+			LIST_FOREACH(remove_MLH, &env->mailboxHandles.mailbox_handles_list, MailboxHandle){
+				if (remove_MLH->mailboxVA == (uint32)ML){
+					LIST_REMOVE(&env->mailboxHandles.mailbox_handles_list, remove_MLH);
+					free_mailbox_handle(env, remove_MLH);
+					break;
+				}
+			}
+		}
+		struct Env* env = NULL;
+		LIST_FOREACH(env, &ML->blockedSenders.queue, Env){
+			struct Message* wakeup_message;
+			wakeup_message = kmalloc(sizeof(struct Message));
+			if (wakeup_message == NULL) continue;
+			memset(wakeup_message, 0, sizeof(struct Message));
+			wakeup_message->type = MSG_SEND_INV_MB;
+			acquire_kspinlock(&env->myMailBox->lk);
+			LIST_INSERT_TAIL(&env->myMailBox->messages, wakeup_message);
+			env->myMailBox->msgsCnt += 1;
+			release_kspinlock(&env->myMailBox->lk);
+		}
+		wakeup_all(&ML->blockedSenders);
+
+		env = NULL;
+		LIST_FOREACH(env, &ML->blockedReceivers.queue, Env){
+			struct Message* wakeup_message;
+			wakeup_message = kmalloc(sizeof(struct Message));
+			if (wakeup_message == NULL) continue;
+			memset(wakeup_message, 0, sizeof(struct Message));
+		    wakeup_message->type = MSG_RCV_INV_MB;
+			acquire_kspinlock(&env->myMailBox->lk);
+			LIST_INSERT_TAIL(&env->myMailBox->messages, wakeup_message);
+			env->myMailBox->msgsCnt += 1;
+			release_kspinlock(&env->myMailBox->lk);
+		}
+		wakeup_all(&ML->blockedReceivers);
+
+		LIST_REMOVE(&mailbox_list, ML);
+		LIST_REMOVE(&e->mailboxHandles.mailbox_handles_list, MLH);
+		free_mailbox_handle(e, MLH);
+		release_kspinlock(&ML->lk);
+		memset(ML, 0, sizeof(struct Mailbox));
+		free_block(ML);
+		MLH = next_MLH;
+	}
+	release_kspinlock(&e->mailboxHandles.handleslock);
+	release_kspinlock(&mailbox_list_lock);
+}
