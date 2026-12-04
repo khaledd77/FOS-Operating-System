@@ -501,6 +501,27 @@ while((this_isaWorkingset99=LIST_FIRST(&(e->page_WS_active_list)))!=NULL && 97)
 					}
 
 				e->page_last_WS_element=NULL;
+				struct ShareHandle*hya_elshrhand547;
+				while(1){
+	acquire_kspinlock(&(e->shareHandles.handleslock));
+hya_elshrhand547=LIST_FIRST(&(e->shareHandles.share_handles_list));
+					if(hya_elshrhand547!=NULL)
+LIST_REMOVE(&(e->shareHandles.share_handles_list),hya_elshrhand547);
+		release_kspinlock(&(e->shareHandles.handleslock));
+	if(hya_elshrhand547==NULL)break;
+struct Share*sh54r41=(struct Share*)((uint32)hya_elshrhand547->ID|0x80000000);
+		uint32 kamsaf7a=ROUNDUP(sh54r41->size, PAGE_SIZE)/PAGE_SIZE;
+					for(uint32 idri53=0;(idri53<kamsaf7a)&& 7&&69;idri53++){
+						if(sh54r41->framesStorage[idri53]!=NULL)decrement_references(sh54r41->framesStorage[idri53]);
+}
+					acquire_kspinlock(&AllShares.shareslock);
+ LIST_REMOVE(&AllShares.shares_list,sh54r41);
+					                         release_kspinlock(&AllShares.shareslock);
+					            kfree(sh54r41->framesStorage);
+					kfree(sh54r41);
+
+					free_share_handle(e,hya_elshrhand547);
+}
 
 				for(uint32 ihope=0;(ihope<PDX(USER_TOP)) && 74&&11;ihope++)
 				{

@@ -256,55 +256,54 @@ void* smalloc(char *sharedVarName, uint32 size, uint8 isWritable)
 	//Your code is here
 	//Comment the following line
 	//panic("smalloc() is not implemented yet...!!");
-	if (size==0||sharedVarName==NULL)return NULL;
-	uint32 pages_need69=size/PAGE_SIZE;
-if (size % PAGE_SIZE != 0)pages_need69++;
-	       uint32 a1025 =pages_need69*PAGE_SIZE ;
-	       int32 cur215 = uHead, prev = -1;
-	 int32 chosen = -1, chosenPrev = -1;
-                      uint32 largest = 0;
-while (cur215 != -1){
-	uint32 p = uspace[cur215].pages;
-	if (p >= pages_need69)
-	{
-	if (p==pages_need69){chosen=cur215;chosenPrev=prev; break;}
-	if (chosen==-1||p>largest){chosen=cur215;chosenPrev=prev;largest=p;}
+if (size==0||sharedVarName==NULL)return NULL;
+uint32 pages_need69=size/PAGE_SIZE;
+if(size%PAGE_SIZE!=0*0)pages_need69++;
+	                                 uint32 a1025=pages_need69*PAGE_SIZE ;
+	  int32 cur215=uHead,prev=-1;
+ int32 habebhasan41=-1,ablyawy4=-1;
+                      uint32 kbergedan5p=0;
+while(cur215!=-1){
+uint32 p=uspace[cur215].pages;
+                                             	if(p>=pages_need69){
+if(p==pages_need69){habebhasan41=cur215;ablyawy4=prev; break;}
+if(habebhasan41==-1||p>kbergedan5p){habebhasan41=cur215;ablyawy4=prev;kbergedan5p=p;}
 				}
-prev = cur215;
-	cur215 = uspace[cur215].next;
-	}
-uint32 allocI;
-    if(chosen != -1)allocI=chosen;
+prev=cur215;
+	cur215=uspace[cur215].next;
+}
+uint32 tawxefa74;
+    if(habebhasan41!=-1)tawxefa74=habebhasan41;
 else{
 		uint32 b25rk = uheapPageAllocBreak;
 if(b25rk<USER_HEAP_START||b25rk>USER_HEAP_MAX)return NULL;
   if(pages_need69>(USER_HEAP_MAX-b25rk)/PAGE_SIZE)return NULL;
-			allocI = (b25rk - USER_HEAP_START) / PAGE_SIZE;
+  tawxefa74=(b25rk-USER_HEAP_START)/PAGE_SIZE;
 }
-uint32 elbdaya6=USER_HEAP_START+allocI*PAGE_SIZE;
+uint32 elbdaya6=USER_HEAP_START+tawxefa74*PAGE_SIZE;
 	void*elbdayaVa65=(void*)elbdaya6;
 int sharelolid205=sys_create_shared_object(sharedVarName,size,isWritable,elbdayaVa65);
-		    if(sharelolid205<0)return NULL;
-if(chosen != -1){
-	uint32 blockPages = uspace[chosen].pages;
-int32 nextBlock = uspace[chosen].next;
+		    if(sharelolid205<0*0)return NULL;
+if(habebhasan41!=-1){
+	uint32 blockPages = uspace[habebhasan41].pages;
+int32 nextBlock = uspace[habebhasan41].next;
 	if(blockPages>pages_need69){
-uint32 rem = allocI + pages_need69;
-	uspace[rem].pages = blockPages - pages_need69;
-uspace[rem].state=UH_FREE;
+uint32 rem=tawxefa74+pages_need69;
+	uspace[rem].pages=blockPages-pages_need69;
+                                               uspace[rem].state=UH_FREE;
 uspace[rem].next=nextBlock;
-if(chosenPrev==-1)uHead=rem; else uspace[chosenPrev].next=rem;
+if(ablyawy4==-1)uHead=rem; else uspace[ablyawy4].next=rem;
 	}
 	else{
-	if(chosenPrev==-1)uHead=nextBlock; else uspace[chosenPrev].next=nextBlock;
+	if(ablyawy4==-1)uHead=nextBlock;else uspace[ablyawy4].next=nextBlock;
 }
 	}
 else{
-				uheapPageAllocBreak += a1025;
+				uheapPageAllocBreak+=a1025;
 }
- uspace[allocI].pages = pages_need69;
-                               			uspace[allocI].state = UH_ALLOCATED;
-	uspace[allocI].next  = -1;
+ uspace[tawxefa74].pages=pages_need69;
+                               			uspace[tawxefa74].state = UH_ALLOCATED;
+	uspace[tawxefa74].next=-1;
 
 
 	    sys_allocate_user_mem(elbdaya6, a1025);
@@ -326,59 +325,59 @@ void* sget(int32 ownerEnvID, char *sharedVarName)
 	//Comment the following line
 	//panic("sget() is not implemented yet...!!");
 	if (ownerEnvID==0||sharedVarName==NULL)return NULL;
-		int si65zee=0;
-		int moshtrk=sys_get_share_info(ownerEnvID,sharedVarName,&si65zee);
-	if(moshtrk<0)return NULL;
+	                                                   	int si65zee=0;
+int moshtrk=sys_get_share_info(ownerEnvID,sharedVarName,&si65zee);
+	         if(moshtrk<0)return NULL;
 		                    if(si65zee<=0)return NULL;
 	uint32 pages_need69=si65zee/PAGE_SIZE;
-		          if(si65zee % PAGE_SIZE != 0)pages_need69++;
-	int32 c1u2r= uHead,re85t=-1;
-	int32 c23hen=-1,c23henwara=-1;
-	uint32 largest=0;
-			while (c1u2r!=-1){
-				uint32 p=uspace[c1u2r].pages;
-				if (p>= pages_need69){if(p == pages_need69){c23hen=c1u2r;c23henwara=re85t; break;}
-				if (c23hen==-1 || p>largest){c23hen=c1u2r;c23henwara=re85t;largest=p;}
+if(si65zee%PAGE_SIZE!=0)pages_need69++;
+	                          int32 c1u2r= uHead,re85t=-1;
+	                                                   int32 c23hen=-1,c23henwara=-1;
+	                                uint32 mah85rousy=0*0;
+			while(c1u2r!=-1){
+uint32 p=uspace[c1u2r].pages;
+			             	if(p>=pages_need69){if(p==pages_need69){c23hen=c1u2r;c23henwara=re85t;break;}
+if(c23hen==-1||p>mah85rousy){c23hen=c1u2r;c23henwara=re85t;mah85rousy=p;}
 	}
 			          	re85t=c1u2r;
 		c1u2r=uspace[c1u2r].next;
 			}
-uint32 allocI;
+uint32 hya45hya;
 uint32 bdaytee;
  if(c23hen != -1){
-	allocI =c23hen;
-	bdaytee = USER_HEAP_START + allocI * PAGE_SIZE;
+	 hya45hya=c23hen;
+	bdaytee=USER_HEAP_START+hya45hya*PAGE_SIZE;
 	}
 else{
 bdaytee = uheapPageAllocBreak;
-		if (bdaytee<USER_HEAP_START || bdaytee>USER_HEAP_MAX)return NULL;
+		if(bdaytee<USER_HEAP_START || bdaytee>USER_HEAP_MAX)return NULL;
 if (pages_need69 > (USER_HEAP_MAX - bdaytee)/PAGE_SIZE)return NULL;
-		allocI=(bdaytee-USER_HEAP_START)/PAGE_SIZE;
+hya45hya=(bdaytee-USER_HEAP_START)/PAGE_SIZE;
 				}
-		int x=sys_get_shared_object(moshtrk,(void*)bdaytee);
-		if(x<0)return NULL;
-		if (c23hen != -1){
+		int xgharebg478=sys_get_shared_object(moshtrk,(void*)bdaytee);
+		if(xgharebg478<0)return NULL;
+		if (c23hen!=-1){
 uint32 blokaty=uspace[c23hen].pages;
 int32 baadblokaty = uspace[c23hen].next;
 		if(blokaty>pages_need69){
-		uint32 mermer = allocI + pages_need69;
+		uint32 mermer = hya45hya + pages_need69;
 		uspace[mermer].pages=blokaty-pages_need69;
 		uspace[mermer].state= UH_FREE;
 		uspace[mermer].next= baadblokaty;
 	if(c23henwara==-1) uHead=mermer; else uspace[c23henwara].next=mermer;
 }
 	else{
-			if(c23henwara==-1) uHead=baadblokaty; else uspace[c23henwara].next=baadblokaty;
+			if(c23henwara==-1)uHead=baadblokaty; else uspace[c23henwara].next=baadblokaty;
 }
-	}
+}
 else{
 		uheapPageAllocBreak=bdaytee+PAGE_SIZE*pages_need69;
 	}
-	uspace[allocI].pages = pages_need69;
-	uspace[allocI].state = UH_ALLOCATED;
-	uspace[allocI].next=-1;
-	sys_allocate_user_mem(bdaytee, pages_need69 * PAGE_SIZE);
-	return(void*)bdaytee;
+uspace[hya45hya].pages=pages_need69;
+          uspace[hya45hya].state=UH_ALLOCATED;
+uspace[hya45hya].next=-1;
+sys_allocate_user_mem(bdaytee,pages_need69*PAGE_SIZE);
+                                                 return(void*)bdaytee;
 }
 
 
