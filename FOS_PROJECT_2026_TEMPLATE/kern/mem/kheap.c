@@ -23,6 +23,10 @@ struct pagecase
 static struct pagecase space[NUM_OF_KHEAP_PAGES];
 static int32 Head = -1;
 static struct kspinlock Lock;
+bool kheap_lock_held()
+{
+	return holding_kspinlock(&Lock);
+}
 /************************************************************************************/
 //==================================================================================//
 //============================== GIVEN FUNCTIONS ===================================//
