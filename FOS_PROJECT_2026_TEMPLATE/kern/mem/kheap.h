@@ -28,6 +28,7 @@ static inline void set_kheap_strategy(uint32 strategy){kheapPlacementStrategy = 
 static inline uint32 get_kheap_strategy(){return kheapPlacementStrategy ;}
 
 //***********************************
+bool kheap_lock_held();
 void kheap_init();
 
 void* kmalloc(unsigned int size);

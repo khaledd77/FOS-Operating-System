@@ -26,6 +26,7 @@ FUNCTIONS:	to_physical_address, get_frame_info, tlb_invalidate
 #include <kern/disk/pagefile_manager.h>
 #include "kheap.h"
 
+#include <kern/trap/fault_handler.h>
 
 
 
@@ -149,6 +150,7 @@ void initialize_frame_info(struct FrameInfo *ptr_frame_info)
 //
 // Hint: use LIST_FIRST, LIST_REMOVE, and initialize_frame_info
 // Hint: references should not be incremented
+static bool batrod = 0;
 int allocate_frame(struct FrameInfo **ptr_frame_info)
 {
 	bool lock_already_held = holding_kspinlock(&MemFrameLists.mfllock);
@@ -164,18 +166,50 @@ int allocate_frame(struct FrameInfo **ptr_frame_info)
 			//TODO: [PROJECT'26.BONUS#2] FREE RAM WHEN FULL - krealloc
 			//Your code is here
 			//Comment the following line
-			panic("ERROR: Kernel run out of memory... allocate_frame cannot find a free frame.\n");
+			//panic("ERROR: Kernel run out of memory... allocate_frame cannot find a free frame.\n");
+			if ( lock_already_held  ||  kheap_lock_held()  ||   batrod  )
+				    panic("Kernel run out of memory\n");
+
+			 release_kspinlock(&MemFrameLists.mfllock);
+			   batrod = 1;
+ 		  for (  int i = 0 ; i <  NENV ; i++  ){
+				 struct Env *e = &envs[i] ;
+				if ( e -> env_status !=  ENV_READY  &&   e -> env_status  !=  ENV_RUNNING
+						&&  e -> env_status  != ENV_BLOCKED  )
+				                	continue;
+
+ 				  struct  WorkingSetElement *daheya  = NULL  ;
+				if ( isPageReplacmentAlgorithmLRU ( PG_REP_LRU_LISTS_APPROX )  )
+					  daheya  =  LIST_LAST( & ( e-> page_WS_second_list ) ) ;
+				 else  if ( isPageReplacmentAlgorithmFIFO () )
+					    daheya =  LIST_FIRST( & ( e -> page_WS_active_list ) ) ;
+			  if ( daheya  == NULL )     continue;
+
+				uint32  aenwan  =  daheya ->  virtual_address  ;
+				  uint32 *gadwel_ptr =  NULL  ;
+				 struct  FrameInfo  *tafaseel_frame = get_frame_info ( e -> env_page_directory , aenwan ,  &gadwel_ptr );
+			    	if ( tafaseel_frame ==  NULL  )    continue;
+
+			    	if ( pt_get_page_permissions ( e -> env_page_directory , aenwan )  &  PERM_MODIFIED  )
+					    pf_update_env_page ( e , aenwan  , tafaseel_frame  ) ;
+
+ 				env_page_ws_invalidate (e , aenwan ) ;
+			}
+
+			  batrod  =  0;
+			acquire_kspinlock ( &MemFrameLists.mfllock  );
+
+			*ptr_frame_info  =  LIST_FIRST( &MemFrameLists.free_frame_list  );
+			if (  *ptr_frame_info  ==  NULL  )
+				 panic(  "Kernel run out of memory \n" );
 		}
 
-		LIST_REMOVE(&MemFrameLists.free_frame_list,*ptr_frame_info);
-
-		initialize_frame_info(*ptr_frame_info);
+		  LIST_REMOVE  (  &MemFrameLists.free_frame_list ,  *ptr_frame_info  );
+		initialize_frame_info ( *ptr_frame_info  );
 	}
-	if (!lock_already_held)
-	{
-		release_kspinlock(&MemFrameLists.mfllock);
-	}
-
+		if (  !lock_already_held  ) {
+			release_kspinlock ( &MemFrameLists.mfllock ) ;
+		 }
 	return 0;
 }
 
