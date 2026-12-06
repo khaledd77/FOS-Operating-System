@@ -38,6 +38,10 @@ void init_channel(struct Channel *chan, char *name)
 // Ref: xv6-x86 OS code
 void sleep(struct Channel *chan, struct kspinlock* Slk)
 {
+	//TODO: [PROJECT'26.GM#4] BLOCKING - [13] Channel sleep
+	//Your code is here
+	//Comment the following line
+	//panic("sleep() is not implemented yet...!!");
 	struct Env *Yo9us99s9ef_1=
 			get_cpu_proc();
 	                acquire_kspinlock            (&ProcessQueues.qlock);
@@ -60,6 +64,10 @@ void sleep(struct Channel *chan, struct kspinlock* Slk)
 // chan MUST be of type "struct Env_Queue" to hold the blocked processes
 void wakeup_one(struct Channel *chan)
 {
+	//TODO: [PROJECT'26.GM#4] BLOCKING - [14] Channel wakeup_one
+	//Your code is here
+	//Comment the following line
+	//panic("wakeup_one() is not implemented yet...!!");
 	bool Iron96_Man=holding_kspinlock(&ProcessQueues.qlock);
 		if
 		       (!Iron96_Man){acquire_kspinlock
@@ -88,6 +96,10 @@ void wakeup_one(struct Channel *chan)
 // chan MUST be of type "struct Env_Queue" to hold the blocked processes
 void wakeup_all(struct Channel *ch)
 {
+	//TODO: [PROJECT'26.GM#4] BLOCKING - [15] Channel wakeup_all
+	//Your code is here
+	//Comment the following line
+	//panic("wakeup_all() is not implemented yet...!!");
 	                                           bool y3nyehkhaledyabeh=
 			 holding_kspinlock(&ProcessQueues.qlock);
 	    if(!y3nyehkhaledyabeh){                            acquire_kspinlock

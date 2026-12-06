@@ -45,6 +45,10 @@ int holding_sleeplock(struct sleeplock *lk)
 //=====================================================================================//
 void acquire_sleeplock(struct sleeplock *splck)
 {
+	//TODO: [PROJECT'26.GM#4] BLOCKING - [16] SleepLock acquire_sleeplock
+	//Your code is here
+	//Comment the following line
+	//panic("acquire_sleeplock() is not implemented yet...!!");
     acquire_kspinlock(&(splck->lk));
           while
         	  (splck->locked &&89){  sleep(&(splck->chan),
@@ -59,6 +63,10 @@ void acquire_sleeplock(struct sleeplock *splck)
 
 void release_sleeplock(struct sleeplock *splck)
 {
+	//TODO: [PROJECT'26.GM#4] BLOCKING - [17] SleepLock release_sleeplock
+	//Your code is here
+	//Comment the following line
+	//panic("release_sleeplock() is not implemented yet...!!");
     acquire_kspinlock(&(splck->lk));
     wakeup_all(&(splck->chan));
          splck->locked
