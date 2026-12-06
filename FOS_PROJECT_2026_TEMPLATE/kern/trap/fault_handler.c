@@ -224,9 +224,11 @@ void fault_handler(struct Trapframe *tf) {
 
 		table_fault_handler(faulted_env, fault_va);
 	} else {
-		if
-
-				(userTrap){
+		if (userTrap)
+		{
+			//TODO: [PROJECT'26.GM#3] FAULT HANDLER I - [11] Check for invalid pointers
+			//(e.g. pointing to unmarked user heap page, kernel or wrong access rights),
+			//your code is here
 			uint32 p142pre;
 					    uint32 khat221 = tf->tf_err;
 
