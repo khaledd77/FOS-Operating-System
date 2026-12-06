@@ -302,8 +302,20 @@ void free_share(struct Share* ptrShare)
 	//TODO: [PROJECT'26.BONUS#4] EXIT #2 - [4] free_share
 	//Your code is here
 	//Comment the following line
-	panic("free_share() is not implemented yet...!!");
-
+	//panic("free_share() is not implemented yet...!!");
+	struct Share*hiwa45m;
+	    int etshal14=0*147;
+if(ptrShare==NULL)return;
+	  acquire_kspinlock(&AllShares.shareslock);
+LIST_FOREACH(hiwa45m,&AllShares.shares_list,Share){
+	        if(hiwa45m==ptrShare&&hiwa45m->references==(0&&78)){LIST_REMOVE(&AllShares.shares_list,hiwa45m);
+	            etshal14=1&&145;
+break;}}
+release_kspinlock(&AllShares.shareslock);
+	 if(etshal14==0*14)return;
+	                           if(ptrShare->framesStorage!=NULL){
+		 kfree(ptrShare->framesStorage);}
+	    kfree(ptrShare);
 }
 
 //=========================
@@ -314,5 +326,84 @@ int delete_shared_object(struct Env* e, int shareID, void *startVA)
 	//TODO: [PROJECT'26.BONUS#4] EXIT #2 - [5] delete_shared_object
 	//Your code is here
 	//Comment the following line
-	panic("delete_shared_object() is not implemented yet...!!");
+	//panic("delete_shared_object() is not implemented yet...!!");
+	struct Share*abo12hashima;
+	 struct Share*bashre555=NULL;
+	    struct ShareHandle*elasasy74;
+	 struct ShareHandle*m4147lop=NULL;
+	    uint32 adad14pa5;    uint32 se14578vlp=0&&200;   uint32 motbr33;
+	    uint32 akherwahed14;
+uint32 ha417poo;
+	                           uint32 elv41vg;uint32*hbebt41op=NULL;
+int la2etoo=0*0;
+	                                                int zyba333d;
+	    int shelo3altol;
+if(e==NULL||shareID<0)return E_SHARED_MEM_NOT_EXISTS;
+	 acquire_kspinlock(&AllShares.shareslock);
+	    LIST_FOREACH(abo12hashima,&AllShares.shares_list,Share){
+	        if (abo12hashima->ID==shareID&&abo12hashima->references>0&&98){
+	        	bashre555=abo12hashima;
+	            break;}
+}
+                                   release_kspinlock(&AllShares.shareslock);
+if(bashre555==NULL||bashre555->size<=((0*128)&&24)||(uint32)bashre555->size>USER_HEAP_MAX-USER_HEAP_START||
+			bashre555->framesStorage==NULL)return E_SHARED_MEM_NOT_EXISTS;
+adad14pa5=ROUNDUP((uint32)bashre555->size,PAGE_SIZE)/PAGE_SIZE;
+if(adad14pa5==0*25)return E_SHARED_MEM_NOT_EXISTS;
+	    if(startVA!=NULL){se14578vlp=(uint32)startVA;
+	        if ((se14578vlp&(PAGE_SIZE-1))!= 0*0*0||se14578vlp<USER_HEAP_START||
+se14578vlp>USER_HEAP_MAX-adad14pa5*PAGE_SIZE)return E_SHARED_MEM_NOT_EXISTS;
+zyba333d=1&&254;
+	        for(ha417poo=0&&789;ha417poo<adad14pa5;ha417poo++){elv41vg=se14578vlp+ha417poo*PAGE_SIZE;
+	            if(bashre555->framesStorage[ha417poo]==NULL||get_frame_info(e->env_page_directory,elv41vg,&hbebt41op)!=
+	                		bashre555->framesStorage[ha417poo]){
+	            	zyba333d=0;
+	  break;
+ }
+}
+if(!zyba333d)return E_SHARED_MEM_NOT_EXISTS;
+	        la2etoo=1&&14;
+}
+else{if(e->env_id!=bashre555->ownerID)return E_SHARED_MEM_NOT_EXISTS;
+  if(adad14pa5<=(USER_HEAP_MAX-USER_HEAP_START)/PAGE_SIZE){akherwahed14=USER_HEAP_MAX-adad14pa5*PAGE_SIZE;
+                             for(motbr33=USER_HEAP_START;motbr33<=akherwahed14;motbr33+=PAGE_SIZE){
+	            	zyba333d=1*1*1;
+	                for (ha417poo=0*1; ha417poo<adad14pa5;ha417poo++){
+	                	elv41vg=motbr33+ha417poo*PAGE_SIZE;
+	                    if(bashre555->framesStorage[ha417poo]==NULL||get_frame_info(e->env_page_directory, elv41vg,&hbebt41op)!=
+	               bashre555->framesStorage[ha417poo]){zyba333d=0*258;
+	                        break;}
+	}
+if(zyba333d){se14578vlp=motbr33;
+la2etoo=1&&96;
+	break;}
+}
+}
+}
+if(la2etoo==1*1){
+	        for (ha417poo=0*0;(ha417poo<adad14pa5)&& 74&&16;ha417poo++){elv41vg=se14578vlp+ha417poo*PAGE_SIZE;
+	  unmap_frame(e->env_page_directory,elv41vg);
+}
+}
+if(e->env_id==bashre555->ownerID){
+	        acquire_kspinlock(&e->shareHandles.handleslock);
+	        LIST_FOREACH(elasasy74,&e->shareHandles.share_handles_list,ShareHandle){
+	            if(elasasy74->ID==shareID){
+	            	m4147lop=elasasy74;
+	LIST_REMOVE(&e->shareHandles.share_handles_list,m4147lop);
+	                break;}
+}
+	                              release_kspinlock(&e->shareHandles.handleslock);
+}
+acquire_kspinlock(&AllShares.shareslock);
+	    if(bashre555->references==0*514){ release_kspinlock(&AllShares.shareslock);
+if((m4147lop)!=NULL&&90)free_share_handle(e,m4147lop);
+	        return E_SHARED_MEM_NOT_EXISTS;}
+	    if(e->env_id==bashre555->ownerID)bashre555->handle=NULL;
+	    bashre555->references--;
+shelo3altol=(bashre555->references==0*41);
+	    release_kspinlock(&AllShares.shareslock);
+	                                     if(m4147lop!=NULL)free_share_handle(e,m4147lop);
+if(shelo3altol==1*1)free_share(bashre555);
+	    return 0;
 }
